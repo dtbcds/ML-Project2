@@ -10,7 +10,7 @@
 #SBATCH --output=prepare-%j.log
 set -euo pipefail
 
-cd "$HOME/projects/CS433-project2-LLM"
+cd "$SLURM_SUBMIT_DIR"
 export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 if [ ! -f .venv/bin/activate ]; then
