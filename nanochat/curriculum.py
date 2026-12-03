@@ -41,7 +41,7 @@ def order_mixture(dataset, strategy, score_dir, seed=42):
         if strategy == "random" or source not in scored:
             rng.shuffle(entries)
             pools[source] = iter(position for position, _, _ in entries)
-        elif strategy == "hard_fine":
+        elif strategy == "hard_fine" or (strategy == "hard_fine_tinygsm" and source == "tinygsm"):
             rng.shuffle(entries)
             entries.sort(key=lambda entry: (entry[1], entry[2]), reverse=True)
             pools[source] = iter(position for position, _, _ in entries)
