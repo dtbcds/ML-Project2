@@ -11,8 +11,8 @@ from nanochat.datapipe import read_manifest
 from tasks.customjson import CustomJSON
 
 
-def order_mixture(dataset, strategy, score_dir):
-    rng = random.Random(42)
+def order_mixture(dataset, strategy, score_dir, seed=42):
+    rng = random.Random(seed)
     scored = {}
     for source in ("gsm8k", "mbpp", "tinygsm"):
         with (Path(score_dir) / f"scored_{source}.json").open(encoding="utf-8") as f:
@@ -49,7 +49,10 @@ def order_mixture(dataset, strategy, score_dir):
                 ordered.extend(part)
             pools[source] = iter(ordered)
 
-    slots = (eligible[int(position)] for position in dataset.order if int(position) in eligible)
+    template = list(dataset.order)
+    if seed != 42:
+        random.Random(seed).shuffle(template)
+    slots = (eligible[int(position)] for position in template if int(position) in eligible)
     order = [next(pools[source]) for source in slots]
     dataset.order = np.asarray(order, dtype=np.int64)
     dataset.num_conversations = len(order)
@@ -59,9 +62,9 @@ def order_mixture(dataset, strategy, score_dir):
 class AdaptiveMixture:
     """Keep source slots fixed while sampling scored difficulty buckets."""
 
-    def __init__(self, dataset, score_dir):
+    def __init__(self, dataset, score_dir, seed=42):
         self.dataset = dataset
-        self.rng = random.Random(42)
+        self.rng = random.Random(seed)
         self.groups = {}
         self.probes = {}
         self.probabilities = {}
@@ -95,7 +98,10 @@ class AdaptiveMixture:
                 else:
                     self.groups.setdefault(source, []).append(position)
 
-        self.slots = [eligible[int(pos)] for pos in dataset.order if int(pos) in eligible]
+        template = list(dataset.order)
+        if seed != 42:
+            random.Random(seed).shuffle(template)
+        self.slots = [eligible[int(pos)] for pos in template if int(pos) in eligible]
         self.unscored_cursor = {}
         for source, positions in self.groups.items():
             if source not in scored:

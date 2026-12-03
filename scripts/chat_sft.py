@@ -77,6 +77,7 @@ parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoin
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
 parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "adaptive"), default="none")
 parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
+parser.add_argument("--curriculum-seed", type=int, default=42)
 parser.add_argument("--probe-every", type=int, default=20, help="adaptive probe interval in optimizer steps")
 args = parser.parse_args()
 user_config = vars(args).copy()
@@ -85,6 +86,10 @@ user_config = vars(args).copy()
 # Compute init
 device_type = autodetect_device_type() if args.device_type == "" else args.device_type
 ddp, ddp_rank, ddp_local_rank, ddp_world_size, device = compute_init(device_type)
+if args.curriculum != "none":
+    torch.manual_seed(args.curriculum_seed)
+    if device_type == "cuda":
+        torch.cuda.manual_seed(args.curriculum_seed)
 master_process = ddp_rank == 0
 print0(f"COMPUTE_DTYPE: {COMPUTE_DTYPE} ({COMPUTE_DTYPE_REASON})")
 synchronize = torch.cuda.synchronize if device_type == "cuda" else lambda: None
@@ -181,11 +186,11 @@ train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
 if args.curriculum == "adaptive":
     from nanochat.curriculum import AdaptiveMixture
     assert ddp_world_size == 1, "adaptive curriculum currently supports one GPU"
-    train_dataset = AdaptiveMixture(train_dataset, args.scores_dir)
+    train_dataset = AdaptiveMixture(train_dataset, args.scores_dir, args.curriculum_seed)
     print0(f"Adaptive curriculum: {len(train_dataset):,} eligible source slots")
 elif args.curriculum != "none":
     from nanochat.curriculum import order_mixture
-    print0(f"Curriculum {args.curriculum}: {order_mixture(train_dataset, args.curriculum, args.scores_dir):,} eligible rows")
+    print0(f"Curriculum {args.curriculum}: {order_mixture(train_dataset, args.curriculum, args.scores_dir, args.curriculum_seed):,} eligible rows")
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
 print0(f"Held-out val mixture (for val bpb): {len(val_dataset):,} rows")
 
@@ -461,6 +466,7 @@ while True:
         ledger = ledger_add_stage(ledger_from_meta({"compute_ledger": parent_ledger}), "sft", flops_so_far,
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=args.mixture, curriculum=args.curriculum,
+                                  curriculum_seed=args.curriculum_seed,
                                   parent=f"{args.source}:{args.model_tag}:{args.model_step}",
                                   data={"sft": fingerprints(mixture_sources(args.mixture), "sft")})
         save_checkpoint(
