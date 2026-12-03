@@ -16,8 +16,9 @@ export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
 strategy="${CURRICULUM:-hard_fine}"
-tag="d12_c1_${strategy}"
-python -u -m scripts.chat_sft --model-tag=d12_c1 --output-tag="$tag" \
+base_tag="${BASE_TAG:-d12_c1}"
+tag="${base_tag}_${strategy}"
+python -u -m scripts.chat_sft --model-tag="$base_tag" --output-tag="$tag" \
   --mixture="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1" \
   --curriculum="$strategy" --curriculum-seed=42 --scores-dir=results \
   --num-iterations=85 --batch-size=512 --device-batch-size=32 \
