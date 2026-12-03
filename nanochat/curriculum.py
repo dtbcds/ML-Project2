@@ -14,7 +14,10 @@ from tasks.customjson import CustomJSON
 def order_mixture(dataset, strategy, score_dir, seed=42):
     rng = random.Random(seed)
     scored = {}
-    for source in ("gsm8k", "mbpp", "tinygsm"):
+    sources = ("gsm8k", "mbpp", "tinygsm")
+    if any(Path(task.filepath).parent.name == "tinygsm_unique" for task in dataset.tasks):
+        sources += ("tinygsm_unique",)
+    for source in sources:
         with (Path(score_dir) / f"scored_{source}.json").open(encoding="utf-8") as f:
             scored[source] = json.load(f)
         assert scored[source]["fingerprint"] == read_manifest(source, "sft")["fingerprint"]
@@ -41,7 +44,7 @@ def order_mixture(dataset, strategy, score_dir, seed=42):
         if strategy == "random" or source not in scored:
             rng.shuffle(entries)
             pools[source] = iter(position for position, _, _ in entries)
-        elif strategy == "hard_fine" or (strategy == "hard_fine_tinygsm" and source == "tinygsm"):
+        elif strategy == "hard_fine" or (strategy == "hard_fine_tinygsm" and source in ("tinygsm", "tinygsm_unique")):
             rng.shuffle(entries)
             entries.sort(key=lambda entry: (entry[1], entry[2]), reverse=True)
             pools[source] = iter(position for position, _, _ in entries)
