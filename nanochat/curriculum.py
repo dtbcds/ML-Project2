@@ -43,10 +43,19 @@ def order_mixture(dataset, strategy, score_dir, seed=42):
         else:
             levels = range(3) if strategy == "easy" else range(2, -1, -1)
             ordered = []
+            tail = []
             for level in levels:
                 part = [position for position, bucket in entries if bucket == level]
                 rng.shuffle(part)
-                ordered.extend(part)
+                if strategy == "hard_tail":
+                    held = len(part) // 5
+                    ordered.extend(part[:-held] if held else part)
+                    tail.extend(part[-held:] if held else [])
+                else:
+                    ordered.extend(part)
+            if tail:
+                rng.shuffle(tail)
+                ordered.extend(tail)
             pools[source] = iter(ordered)
 
     template = list(dataset.order)
