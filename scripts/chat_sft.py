@@ -74,6 +74,8 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard"), default="none")
+parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -174,6 +176,9 @@ for group in optimizer.param_groups:
 
 # SFT data mixture and DataLoader
 train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
+if args.curriculum != "none":
+    from nanochat.curriculum import order_mixture
+    print0(f"Curriculum {args.curriculum}: {order_mixture(train_dataset, args.curriculum, args.scores_dir):,} eligible rows")
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
 print0(f"Held-out val mixture (for val bpb): {len(val_dataset):,} rows")
 
@@ -394,7 +399,8 @@ while True:
         checkpoint_dir = os.path.join(base_dir, "chatsft_checkpoints", output_dirname)
         ledger = ledger_add_stage(ledger_from_meta({"compute_ledger": parent_ledger}), "sft", flops_so_far,
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
-                                  mixture=args.mixture, parent=f"{args.source}:{args.model_tag}:{args.model_step}",
+                                  mixture=args.mixture, curriculum=args.curriculum,
+                                  parent=f"{args.source}:{args.model_tag}:{args.model_step}",
                                   data={"sft": fingerprints(mixture_sources(args.mixture), "sft")})
         save_checkpoint(
             checkpoint_dir,
