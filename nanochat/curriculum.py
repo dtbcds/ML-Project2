@@ -139,14 +139,15 @@ class AdaptiveMixture:
         counts["examples"] += 1
         counts["tokens"] += tokens
 
-    def update(self, previous, current, alpha=0.8, beta=5.0, exploration=0.15):
+    def update(self, previous, current, alpha=0.8, beta=5.0, exploration=0.15, signal="progress"):
         for source in self.probabilities:
             for bucket in range(3):
                 key = (source, bucket)
                 if not math.isfinite(current[key]):
                     raise ValueError(f"non-finite probe loss for {key}")
-                progress = (previous[key] - current[key]) / max(previous[key], 1e-8)
-                self.ema[source][bucket] = alpha * self.ema[source][bucket] + (1 - alpha) * progress
+                value = ((previous[key] - current[key]) / max(previous[key], 1e-8)
+                         if signal == "progress" else current[key])
+                self.ema[source][bucket] = alpha * self.ema[source][bucket] + (1 - alpha) * value
             logits = [beta * value for value in self.ema[source]]
             values = [math.exp(value - max(logits)) for value in logits]
             total = sum(values)

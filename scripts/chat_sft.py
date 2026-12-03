@@ -79,6 +79,7 @@ parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "
 parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
 parser.add_argument("--curriculum-seed", type=int, default=42)
 parser.add_argument("--probe-every", type=int, default=20, help="adaptive probe interval in optimizer steps")
+parser.add_argument("--adaptive-signal", choices=("progress", "loss"), default="progress")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -430,7 +431,7 @@ while True:
         losses, cost = evaluate_probes()
         probe_flops += cost
         if previous_probe_losses is not None:
-            train_dataset.update(previous_probe_losses, losses)
+            train_dataset.update(previous_probe_losses, losses, signal=args.adaptive_signal)
         previous_probe_losses = losses
         if master_process:
             record = {"step": step, "losses": {f"{s}/{b}": v for (s, b), v in losses.items()},
