@@ -32,20 +32,25 @@ def order_mixture(dataset, strategy, score_dir, seed=42):
                 continue
             position = int(dataset.starts[task_idx]) + local
             bucket = score["bucket"] if score is not None else None
-            groups.setdefault(source, []).append((position, bucket))
+            difficulty = score["score"] if score is not None else None
+            groups.setdefault(source, []).append((position, bucket, difficulty))
             eligible[position] = source
 
     pools = {}
     for source, entries in groups.items():
         if strategy == "random" or source not in scored:
             rng.shuffle(entries)
-            pools[source] = iter(position for position, _ in entries)
+            pools[source] = iter(position for position, _, _ in entries)
+        elif strategy == "hard_fine":
+            rng.shuffle(entries)
+            entries.sort(key=lambda entry: (entry[1], entry[2]), reverse=True)
+            pools[source] = iter(position for position, _, _ in entries)
         else:
             levels = range(3) if strategy == "easy" else range(2, -1, -1)
             ordered = []
             tail = []
             for level in levels:
-                part = [position for position, bucket in entries if bucket == level]
+                part = [position for position, bucket, _ in entries if bucket == level]
                 rng.shuffle(part)
                 if strategy == "hard_tail":
                     held = len(part) // 5

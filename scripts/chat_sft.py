@@ -75,7 +75,7 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
-parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "hard_tail", "adaptive"), default="none")
+parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "hard_tail", "hard_fine", "adaptive"), default="none")
 parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
 parser.add_argument("--curriculum-seed", type=int, default=42)
 parser.add_argument("--probe-every", type=int, default=20, help="adaptive probe interval in optimizer steps")
