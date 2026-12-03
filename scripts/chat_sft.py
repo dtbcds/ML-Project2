@@ -18,6 +18,7 @@ The training FLOPs are added to the compute ledger inherited from the parent che
 import gc
 import math
 import argparse
+import json
 import os
 os.environ["PYTORCH_ALLOC_CONF"] = "expandable_segments:True"
 import time
@@ -74,8 +75,9 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
-parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard"), default="none")
+parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "adaptive"), default="none")
 parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
+parser.add_argument("--probe-every", type=int, default=20, help="adaptive probe interval in optimizer steps")
 args = parser.parse_args()
 user_config = vars(args).copy()
 # -----------------------------------------------------------------------------
@@ -176,7 +178,12 @@ for group in optimizer.param_groups:
 
 # SFT data mixture and DataLoader
 train_dataset, val_dataset, mixture_desc = build_sft_mixture(args.mixture)
-if args.curriculum != "none":
+if args.curriculum == "adaptive":
+    from nanochat.curriculum import AdaptiveMixture
+    assert ddp_world_size == 1, "adaptive curriculum currently supports one GPU"
+    train_dataset = AdaptiveMixture(train_dataset, args.scores_dir)
+    print0(f"Adaptive curriculum: {len(train_dataset):,} eligible source slots")
+elif args.curriculum != "none":
     from nanochat.curriculum import order_mixture
     print0(f"Curriculum {args.curriculum}: {order_mixture(train_dataset, args.curriculum, args.scores_dir):,} eligible rows")
 print0(f"Training mixture: {len(train_dataset):,} rows: {mixture_desc}")
@@ -213,7 +220,7 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
     row_capacity = args.max_seq_len + 1  # +1 for target at last position
     bos_token = tokenizer.get_bos_token_id()
 
-    # Conversation buffer: list of (token_ids, loss_mask) tuples
+    # Conversation buffer: token IDs, loss mask, optional curriculum bucket.
     conv_buffer = []
     cursor = ddp_rank  # Each rank processes different conversations (for fetching)
     consumed = ddp_rank  # Track actual consumption separately from buffering
@@ -227,7 +234,7 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
             # truncate to the row capacity: a longer conversation would never fit in a row, and once the buffer
             # is full of such conversations every row would be pure padding (NaN loss, no progress)
             ids, mask = tokenizer.render_conversation(conversation, max_tokens=row_capacity)
-            conv_buffer.append((ids, mask))
+            conv_buffer.append((ids, mask, conversation.get("_curriculum")))
             cursor += ddp_world_size
             if cursor >= dataset_size:
                 cursor = cursor % dataset_size
@@ -252,7 +259,7 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
                 # Find largest conversation that fits entirely
                 best_idx = -1
                 best_len = 0
-                for i, (conv, _) in enumerate(conv_buffer):
+                for i, (conv, _, _) in enumerate(conv_buffer):
                     conv_len = len(conv)
                     if conv_len <= remaining and conv_len > best_len:
                         best_idx = i
@@ -260,10 +267,12 @@ def sft_data_generator_bos_bestfit(split, buffer_size=100):
 
                 if best_idx >= 0:
                     # Found a conversation that fits - use it entirely
-                    conv, conv_mask = conv_buffer.pop(best_idx)
+                    conv, conv_mask, bucket = conv_buffer.pop(best_idx)
                     row.extend(conv)
                     mask_row.extend(conv_mask)
                     consumed += ddp_world_size  # Track actual consumption
+                    if bucket is not None and split == "train":
+                        train_dataset.record(*bucket, len(conv))
                 else:
                     # No conversation fits - pad the remainder instead of cropping
                     # This ensures we never discard any tokens
@@ -323,6 +332,43 @@ train_loader = sft_data_generator_bos_bestfit("train")
 build_val_loader = lambda: sft_data_generator_bos_bestfit("val")
 progress = 0 # will go from 0 to 1 over the course of the epoch
 
+probe_data = {}
+probe_flops = 0.0
+previous_probe_losses = None
+if args.curriculum == "adaptive":
+    assert args.probe_every > 0
+    probe_data = {key: [tokenizer.render_conversation(row, max_tokens=args.max_seq_len + 1)
+                        for row in rows] for key, rows in train_dataset.probes.items()}
+    probe_log = os.path.join(args.scores_dir, f"{args.output_tag}_sampling.jsonl")
+    if master_process:
+        open(probe_log, "w", encoding="utf-8").close()
+
+
+def evaluate_probes():
+    model.eval()
+    losses, flops = {}, 0.0
+    with torch.inference_mode():
+        for key, examples in probe_data.items():
+            loss_sum, token_count = 0.0, 0
+            for start in range(0, len(examples), args.device_batch_size):
+                batch = examples[start:start + args.device_batch_size]
+                x = torch.full((args.device_batch_size, args.max_seq_len), tokenizer.get_bos_token_id(),
+                               device=device, dtype=torch.int32)
+                y = torch.full((args.device_batch_size, args.max_seq_len), -1,
+                               device=device, dtype=torch.int64)
+                for i, (ids, mask) in enumerate(batch):
+                    n = min(len(ids) - 1, args.max_seq_len)
+                    x[i, :n] = torch.tensor(ids[:n], device=device, dtype=torch.int32)
+                    y[i, :n] = torch.tensor([ids[j + 1] if mask[j + 1] else -1 for j in range(n)],
+                                            device=device, dtype=torch.int64)
+                count = int((y != -1).sum().item())
+                loss_sum += model(x, y).item() * count
+                token_count += count
+                flops += args.device_batch_size * orig_model.estimate_prefill_flops(args.max_seq_len)
+            losses[key] = loss_sum / token_count
+    model.train()
+    return losses, flops
+
 # Learning rate schedule (linear warmup, constant, linear warmdown)
 # Same shape as base_train but uses progress (0→1) instead of absolute step counts,
 # because SFT doesn't always know num_iterations in advance (dataset-driven stopping).
@@ -375,6 +421,21 @@ while True:
         })
         model.train()
 
+    if args.curriculum == "adaptive" and (step == 0 or step % args.probe_every == 0 or last_step):
+        losses, cost = evaluate_probes()
+        probe_flops += cost
+        if previous_probe_losses is not None:
+            train_dataset.update(previous_probe_losses, losses)
+        previous_probe_losses = losses
+        if master_process:
+            record = {"step": step, "losses": {f"{s}/{b}": v for (s, b), v in losses.items()},
+                      "probabilities": train_dataset.probabilities,
+                      "consumed": {f"{s}/{b}": v for (s, b), v in train_dataset.consumed.items()},
+                      "probe_flops": probe_flops}
+            with open(probe_log, "a", encoding="utf-8") as f:
+                f.write(json.dumps(record) + "\n")
+        print0(f"Step {step:05d} | probe FLOPs: {probe_flops:.3e} | bucket weights: {train_dataset.probabilities}")
+
     # once in a while: score the model on the validation suite (all ranks participate)
     # use the original uncompiled model because the inputs keep changing shape
     if val_items and (last_step or (args.val_every > 0 and step > 0 and step % args.val_every == 0)):
@@ -422,6 +483,9 @@ while True:
         )
 
     if last_step:
+        if args.curriculum == "adaptive" and master_process:
+            with open(os.path.join(args.scores_dir, f"{args.output_tag}_probe_flops.txt"), "w") as f:
+                f.write(str(probe_flops))
         break
 
     # -------------------------------------------------------------------------

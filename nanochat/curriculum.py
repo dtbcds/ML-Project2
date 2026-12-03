@@ -1,6 +1,7 @@
 """Reorder a prepared SFT mixture using scored training indices."""
 
 import json
+import math
 import random
 from pathlib import Path
 
@@ -53,3 +54,95 @@ def order_mixture(dataset, strategy, score_dir):
     dataset.order = np.asarray(order, dtype=np.int64)
     dataset.num_conversations = len(order)
     return len(order)
+
+
+class AdaptiveMixture:
+    """Keep source slots fixed while sampling scored difficulty buckets."""
+
+    def __init__(self, dataset, score_dir):
+        self.dataset = dataset
+        self.rng = random.Random(42)
+        self.groups = {}
+        self.probes = {}
+        self.probabilities = {}
+        self.ema = {}
+        self.consumed = {}
+        scored = {}
+        first_tasks = {}
+        for source in ("gsm8k", "mbpp", "tinygsm"):
+            with (Path(score_dir) / f"scored_{source}.json").open(encoding="utf-8") as f:
+                scored[source] = json.load(f)
+            assert scored[source]["fingerprint"] == read_manifest(source, "sft")["fingerprint"]
+            self.groups[source] = [[], [], []]
+            self.probabilities[source] = [1 / 3] * 3
+            self.ema[source] = [0.0] * 3
+
+        eligible = {}
+        for task_idx, task in enumerate(dataset.tasks):
+            if not isinstance(task, CustomJSON):
+                raise ValueError("adaptive curriculum requires integer SFT mixture epochs")
+            source = Path(task.filepath).parent.name
+            first_tasks.setdefault(source, task)
+            rows = scored[source]["rows"] if source in scored else None
+            for local in range(len(task)):
+                row = rows[local] if rows is not None else None
+                if row is not None and (not row["valid"] or row.get("probe", False)):
+                    continue
+                position = int(dataset.starts[task_idx]) + local
+                eligible[position] = source
+                if row is not None:
+                    self.groups[source][row["bucket"]].append(position)
+                else:
+                    self.groups.setdefault(source, []).append(position)
+
+        self.slots = [eligible[int(pos)] for pos in dataset.order if int(pos) in eligible]
+        self.unscored_cursor = {}
+        for source, positions in self.groups.items():
+            if source not in scored:
+                self.rng.shuffle(positions)
+                self.unscored_cursor[source] = 0
+        for source, data in scored.items():
+            task = first_tasks[source]
+            for bucket in range(3):
+                self.probes[(source, bucket)] = [task[row["index"]] for row in data["rows"]
+                                                  if row.get("probe") and row["bucket"] == bucket]
+                assert self.groups[source][bucket] and self.probes[(source, bucket)]
+                self.consumed[(source, bucket)] = {"examples": 0, "tokens": 0}
+
+    def __len__(self):
+        return len(self.slots)
+
+    def __getitem__(self, index):
+        source = self.slots[index]
+        if source in self.probabilities:
+            bucket = self.rng.choices(range(3), weights=self.probabilities[source])[0]
+            position = self.rng.choice(self.groups[source][bucket])
+            info = (source, bucket)
+        else:
+            positions = self.groups[source]
+            cursor = self.unscored_cursor[source]
+            position = positions[cursor % len(positions)]
+            self.unscored_cursor[source] = cursor + 1
+            info = None
+        task_idx = int(np.searchsorted(self.dataset.starts, position, side="right")) - 1
+        conversation = self.dataset.tasks[task_idx][position - int(self.dataset.starts[task_idx])]
+        return {**conversation, "_curriculum": info}
+
+    def record(self, source, bucket, tokens):
+        counts = self.consumed[(source, bucket)]
+        counts["examples"] += 1
+        counts["tokens"] += tokens
+
+    def update(self, previous, current, alpha=0.8, beta=5.0, exploration=0.15):
+        for source in self.probabilities:
+            for bucket in range(3):
+                key = (source, bucket)
+                if not math.isfinite(current[key]):
+                    raise ValueError(f"non-finite probe loss for {key}")
+                progress = (previous[key] - current[key]) / max(previous[key], 1e-8)
+                self.ema[source][bucket] = alpha * self.ema[source][bucket] + (1 - alpha) * progress
+            logits = [beta * value for value in self.ema[source]]
+            values = [math.exp(value - max(logits)) for value in logits]
+            total = sum(values)
+            self.probabilities[source] = [(1 - exploration) * value / total + exploration / 3
+                                          for value in values]
