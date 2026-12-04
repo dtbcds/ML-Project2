@@ -1,0 +1,5 @@
+{
+  "sft": {
+    "metamathqa10k": {"registry": "metamathqa", "max_docs": 10000}
+  }
+}
