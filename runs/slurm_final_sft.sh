@@ -16,7 +16,7 @@ export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
-strategies=(random hard)
+strategies=(random hard_fine_tinygsm)
 strategy="${strategies[$SLURM_ARRAY_TASK_ID]}"
 tag="d12_final_c1_${strategy}"
 
@@ -29,5 +29,5 @@ python -u -m scripts.chat_sft --model-tag=d12_final_c1 --output-tag="$tag" \
 python -u -m scripts.evaluate --model "sft:$tag" \
   --output "results/$tag.json" --save-outputs "results/${tag}_outputs.jsonl"
 python -m scripts.record_experiment --run-id "$tag" \
-  --hypothesis "H3: hard-first curriculum improves full-budget d12 accuracy" \
+  --hypothesis "H3: hybrid hard-first curriculum improves full-budget d12 accuracy" \
   --evaluation "results/$tag.json"
