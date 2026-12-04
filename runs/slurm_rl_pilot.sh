@@ -6,8 +6,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=40G
-#SBATCH --time=16:00:00
-#SBATCH --array=3
+#SBATCH --time=20:00:00
+#SBATCH --array=4
 #SBATCH --output=rl-pilot-%A_%a.log
 set -euo pipefail
 
@@ -30,10 +30,14 @@ elif [ "$SLURM_ARRAY_TASK_ID" = 2 ]; then
   tag=rl_pilot_code
   math_tokens=0
   code_tokens=2e7
-else
+elif [ "$SLURM_ARRAY_TASK_ID" = 3 ]; then
   tag=rl_pilot_mixed40
   math_tokens=2e7
   code_tokens=2e7
+else
+  tag=rl_pilot_mixed60
+  math_tokens=3e7
+  code_tokens=3e7
 fi
 
 python -u -m scripts.chat_rl \
