@@ -1,0 +1,9 @@
+{
+  "pretrain": {
+    "codeparrot_ast": {
+      "registry": "codeparrot",
+      "num_shards": 4,
+      "filter": "code_filter:python_functions"
+    }
+  }
+}
