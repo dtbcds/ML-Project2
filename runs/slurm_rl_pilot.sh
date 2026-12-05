@@ -40,8 +40,10 @@ else
   code_tokens=3e7
 fi
 
+model_tag="${RL_MODEL_TAG:-d12_c1_hard_fine_tinygsm}"
+tag="${RL_OUTPUT_TAG:-$tag}"
 python -u -m scripts.chat_rl \
-  --model-tag=d12_c1_hard_fine_tinygsm --output-tag="$tag" \
+  --model-tag="$model_tag" --output-tag="$tag" \
   --math-tokens="$math_tokens" --code-tokens="$code_tokens"
 python -u -m scripts.evaluate --model "rl:$tag" \
   --output "results/$tag.json" --save-outputs "results/${tag}_outputs.jsonl"
