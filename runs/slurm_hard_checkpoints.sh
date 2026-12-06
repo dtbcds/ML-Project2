@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=RN-hard-ckpt
+#SBATCH --job-name=DAH-hard-ckpt
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

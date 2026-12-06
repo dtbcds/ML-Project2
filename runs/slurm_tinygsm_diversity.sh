@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=RN-tinygsm-data
+#SBATCH --job-name=DAH-tinygsm-data
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=RN-proxy
+#SBATCH --job-name=DAH-proxy
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

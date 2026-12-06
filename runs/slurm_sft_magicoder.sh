@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=RN-magicoder
+#SBATCH --job-name=DAH-magicoder
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic

@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=RN-d16-thin
+#SBATCH --job-name=DAH-d16-thin
 #SBATCH --account=cs-433
 #SBATCH --partition=l40s
 #SBATCH --qos=academic
