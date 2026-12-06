@@ -15,14 +15,18 @@ export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
-python -m scripts.check_flops --depth=16 --aspect-ratio=48
+depth="${DEPTH:-16}"
+aspect_ratio="${ASPECT_RATIO:-48}"
+steps="${PRETRAIN_STEPS:-1960}"
+code_source="${CODE_SOURCE:-codeparrot}"
+base="${BASE_TAG:-d16_thin_c1}"
+python -m scripts.check_flops --depth="$depth" --aspect-ratio="$aspect_ratio"
 
-base=d16_thin_c1
 tag=${base}_hard_fine_tinygsm
 python -u -m scripts.base_train \
-  --depth=16 --aspect-ratio=48 --max-seq-len=1024 --window-pattern=L \
-  --batch-size=512 --device-batch-size=16 --num-iterations=1960 \
-  --mixture="fineweb:0.34,finemath:0.33,codeparrot:0.33" \
+  --depth="$depth" --aspect-ratio="$aspect_ratio" --max-seq-len=1024 --window-pattern=L \
+  --batch-size=512 --device-batch-size=16 --num-iterations="$steps" \
+  --mixture="fineweb:0.34,finemath:0.33,${code_source}:0.33" \
   --model-tag="$base"
 
 python -u -m scripts.chat_sft --model-tag="$base" --output-tag="$tag" \
