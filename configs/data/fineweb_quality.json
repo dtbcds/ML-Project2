@@ -1,0 +1,9 @@
+{
+  "pretrain": {
+    "fineweb_quality": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "web_filter:long_english"
+    }
+  }
+}
