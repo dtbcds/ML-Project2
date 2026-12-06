@@ -15,4 +15,5 @@ export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
-python -u -m scripts.prepare_data --config=configs/data/codeparrot_ast.json --num-workers=4
+python -u -m scripts.prepare_data \
+  --config="${DATA_CONFIG:-configs/data/codeparrot_ast.json}" --num-workers=4
