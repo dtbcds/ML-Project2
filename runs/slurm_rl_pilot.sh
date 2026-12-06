@@ -42,6 +42,8 @@ fi
 
 model_tag="${RL_MODEL_TAG:-d12_c1_hard_fine_tinygsm}"
 tag="${RL_OUTPUT_TAG:-$tag}"
+math_tokens="${RL_MATH_TOKENS:-$math_tokens}"
+code_tokens="${RL_CODE_TOKENS:-$code_tokens}"
 python -u -m scripts.chat_rl \
   --model-tag="$model_tag" --output-tag="$tag" \
   --math-tokens="$math_tokens" --code-tokens="$code_tokens"

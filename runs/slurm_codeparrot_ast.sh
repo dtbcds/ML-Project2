@@ -15,12 +15,13 @@ export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
-base=d12_c1_codeparrot_ast
+base="${BASE_TAG:-d12_c1_codeparrot_ast}"
+code_source="${CODE_SOURCE:-codeparrot_ast}"
 tag=${base}_hard_fine_tinygsm
 python -u -m scripts.base_train \
   --depth=12 --max-seq-len=1024 --window-pattern=L \
   --batch-size=512 --device-batch-size=32 --num-iterations=2520 \
-  --mixture="fineweb:0.34,finemath:0.33,codeparrot_ast:0.33" \
+  --mixture="fineweb:0.34,finemath:0.33,${code_source}:0.33" \
   --model-tag="$base"
 
 python -u -m scripts.chat_sft --model-tag="$base" --output-tag="$tag" \
