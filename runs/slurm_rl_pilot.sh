@@ -44,11 +44,16 @@ model_tag="${RL_MODEL_TAG:-d12_c1_hard_fine_tinygsm}"
 tag="${RL_OUTPUT_TAG:-$tag}"
 math_tokens="${RL_MATH_TOKENS:-$math_tokens}"
 code_tokens="${RL_CODE_TOKENS:-$code_tokens}"
+data_flops=0
+if [ -n "${RL_DATA_SOURCE:-}" ]; then
+  data_flops=$(python -c 'import json, os, sys; print(json.load(open(os.path.join(os.environ["NANOCHAT_BASE_DIR"], "data", sys.argv[1], "manifest.json"))).get("data_flops", 0))' "$RL_DATA_SOURCE")
+fi
 python -u -m scripts.chat_rl \
   --model-tag="$model_tag" --output-tag="$tag" \
   --math-tokens="$math_tokens" --code-tokens="$code_tokens"
 python -u -m scripts.evaluate --model "rl:$tag" \
-  --output "results/$tag.json" --save-outputs "results/${tag}_outputs.jsonl"
+  --data-flops "$data_flops" --output "results/$tag.json" \
+  --save-outputs "results/${tag}_outputs.jsonl"
 python -m scripts.record_experiment --run-id "$tag" \
   --hypothesis "Fixed RL improves lower-budget hybrid SFT accuracy" \
   --evaluation "results/$tag.json"

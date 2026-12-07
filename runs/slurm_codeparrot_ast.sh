@@ -33,8 +33,10 @@ python -u -m scripts.chat_sft --model-tag="$base" --output-tag="$tag" \
   --num-iterations=85 --batch-size=512 --device-batch-size=32 \
   --val-every=-1 --save-every=-1
 
+data_flops=$(python -c 'import json, os, sys; print(json.load(open(os.path.join(os.environ["NANOCHAT_BASE_DIR"], "data", sys.argv[1], "manifest.json"))).get("data_flops", 0))' "$web_source")
 python -u -m scripts.evaluate --model "sft:$tag" \
-  --output "results/$tag.json" --save-outputs "results/${tag}_outputs.jsonl"
+  --data-flops "$data_flops" --output "results/$tag.json" \
+  --save-outputs "results/${tag}_outputs.jsonl"
 python -m scripts.record_experiment --run-id "$tag" \
   --hypothesis "Data or attention changes improve accuracy at matched FLOPs" \
   --evaluation "results/$tag.json"
