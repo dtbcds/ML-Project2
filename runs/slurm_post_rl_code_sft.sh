@@ -23,18 +23,27 @@ case "$SLURM_ARRAY_TASK_ID" in
 esac
 tag="postrl_code_$label"
 
-python -u -m scripts.chat_sft --source=rl \
-  --model-tag=rl_ast_functions_mixed40 --output-tag="$tag" \
-  --mixture="$mixture" --load-optimizer=0 \
-  --num-iterations=8 --batch-size=32 --device-batch-size=32 \
-  --init-lr-frac=0.01 --warmdown-ratio=1 \
-  --eval-every=4 --eval-tokens=65536 --val-every=-1 --save-every=4
+if [[ "${EVAL_ONLY:-0}" != 1 ]]; then
+  python -u -m scripts.chat_sft --source=rl \
+    --model-tag=rl_ast_functions_mixed40 --output-tag="$tag" \
+    --mixture="$mixture" --load-optimizer=0 \
+    --num-iterations=8 --batch-size=32 --device-batch-size=32 \
+    --init-lr-frac=0.01 --warmdown-ratio=1 \
+    --eval-every=4 --eval-tokens=65536 --val-every=-1 --save-every=4
+fi
 
-for step in 4 8; do
-  python -u -m scripts.evaluate --model "sft:$tag:$step" \
-    --output "results/${tag}_step${step}.json" \
-    --save-outputs "results/${tag}_step${step}_outputs.jsonl"
+last_step=""
+for model in "$NANOCHAT_BASE_DIR/chatsft_checkpoints/$tag"/model_*.pt; do
+  [[ -f "$model" ]] || { echo "No checkpoints for $tag" >&2; exit 1; }
+  step="${model##*model_}"
+  step="$((10#${step%.pt}))"
+  last_step="$step"
+  if [[ ! -f "results/${tag}_step${step}.json" ]]; then
+    python -u -m scripts.evaluate --model "sft:$tag:$step" \
+      --output "results/${tag}_step${step}.json" \
+      --save-outputs "results/${tag}_step${step}_outputs.jsonl"
+  fi
 done
 python -m scripts.record_experiment --run-id "$tag" \
   --hypothesis "Short post-RL code SFT restores MBPP without erasing RL math gains" \
-  --evaluation "results/${tag}_step8.json"
+  --evaluation "results/${tag}_step${last_step}.json"
