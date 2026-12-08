@@ -28,7 +28,7 @@ python -u -m scripts.chat_sft --source=rl \
   --mixture="$mixture" --load-optimizer=0 \
   --num-iterations=8 --batch-size=32 --device-batch-size=32 \
   --init-lr-frac=0.01 --warmdown-ratio=1 \
-  --eval-every=-1 --eval-tokens=65536 --val-every=-1 --save-every=4
+  --eval-every=4 --eval-tokens=65536 --val-every=-1 --save-every=4
 
 for step in 4 8; do
   python -u -m scripts.evaluate --model "sft:$tag:$step" \
