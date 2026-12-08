@@ -1,0 +1,6 @@
+{
+  "sft": {
+    "magicoder_functions": {"registry": "magicoder", "filter": "sft_filter:magicoder_functions"},
+    "gsm8k_multistep": {"registry": "gsm8k", "filter": "sft_filter:gsm8k_multistep"}
+  }
+}
