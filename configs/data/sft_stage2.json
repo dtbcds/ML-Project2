@@ -1,0 +1,6 @@
+{
+  "sft": {
+    "gsm8k_short": {"registry": "gsm8k", "filter": "sft_short_filter:short_steps"},
+    "magicoder_late": {"registry": "magicoder", "filter": "sft_filter:magicoder_functions"}
+  }
+}
