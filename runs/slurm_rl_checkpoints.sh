@@ -15,7 +15,7 @@ export NANOCHAT_BASE_DIR="/scratch/$USER/nanochat"
 export OMP_NUM_THREADS=1
 source .venv/bin/activate
 
-tag=rl_codeparrot_ast_mixed40
+tag="${RL_TAG:-rl_codeparrot_ast_mixed40}"
 shopt -s nullglob
 checkpoints=("$NANOCHAT_BASE_DIR/chatrl_checkpoints/$tag"/model_*.pt)
 if ((${#checkpoints[@]} == 0)); then
