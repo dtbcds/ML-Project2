@@ -75,6 +75,8 @@ parser.add_argument("--val-suite", type=str, default="data/val", help="validatio
 parser.add_argument("--save-every", type=int, default=-1, help="save a checkpoint every N steps (-1 = only at the end)")
 # Data mixture
 parser.add_argument("--mixture", type=str, default="gsm8k:4,mbpp:8,tinygsm:1,smoltalk:1", help="SFT mixture over built SFT sources, see tasks/registry.py")
+parser.add_argument("--focus-loss", choices=("uniform", "calculation"), default="uniform",
+                    help="optionally give numeric and operator answer tokens twice the loss weight")
 parser.add_argument("--curriculum", choices=("none", "random", "easy", "hard", "hard_tail", "hard_fine", "hard_fine_tinygsm", "adaptive"), default="none")
 parser.add_argument("--scores-dir", type=str, default="results", help="directory with scored_<source>.json files")
 parser.add_argument("--curriculum-seed", type=int, default=42)
@@ -114,6 +116,19 @@ if not HAS_FA3:
 model, tokenizer, meta = load_model(args.source, device, phase="train", model_tag=args.model_tag, step=args.model_step)
 parent_ledger = ledger_from_meta(meta)
 print0(f"Parent checkpoint training compute: {parent_ledger['train_flops']:.3e} FLOPs ({100 * parent_ledger['train_flops'] / TOTAL_BUDGET_FLOPS:.1f}% of budget)")
+focus_tokens = None
+if args.focus_loss == "calculation":
+    symbols = b"0123456789+-*/%="
+    def calculation_token(token_id):
+        try:
+            piece = tokenizer.decode_single_token_bytes(token_id).strip()
+        except (KeyError, ValueError):  # special tokens do not need extra weight
+            return False
+        return any(byte in symbols for byte in piece) or piece.startswith((b"return", b"def "))
+    focus_tokens = torch.tensor([
+        calculation_token(i) for i in range(tokenizer.get_vocab_size())
+    ], dtype=torch.bool, device=device)
+    print0(f"Calculation-focused SFT: {int(focus_tokens.sum())} token IDs receive 2x loss weight")
 
 # Inherit training hyperparameters from pretrained checkpoint (None = inherit, explicit value = override)
 pretrain_user_config = meta.get("user_config", {})
@@ -467,7 +482,7 @@ while True:
         ledger = ledger_add_stage(ledger_from_meta({"compute_ledger": parent_ledger}), "sft", flops_so_far,
                                   run=args.run, model_tag=output_dirname, step=step, tokens=total_batch_size * step,
                                   mixture=args.mixture, curriculum=args.curriculum,
-                                  curriculum_seed=args.curriculum_seed,
+                                  curriculum_seed=args.curriculum_seed, focus_loss=args.focus_loss,
                                   parent=f"{args.source}:{args.model_tag}:{args.model_step}",
                                   data={"sft": fingerprints(mixture_sources(args.mixture), "sft")})
         save_checkpoint(
@@ -501,7 +516,12 @@ while True:
     synchronize()
     t0 = time.time()
     for micro_step in range(grad_accum_steps):
-        loss = model(x, y)
+        if focus_tokens is None:
+            loss = model(x, y)
+        else:
+            token_loss = model(x, y, loss_reduction="none").view_as(y)
+            weights = torch.where(y >= 0, 1.0 + focus_tokens[y.clamp_min(0)].float(), 0.0)
+            loss = (token_loss * weights).sum() / weights.sum().clamp_min(1)
         train_loss = loss.detach() # for logging
         loss = loss / grad_accum_steps # each .backward() is a grad sum => normalize loss here
         if scaler is not None:
