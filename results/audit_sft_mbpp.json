@@ -1,0 +1,423 @@
+{
+  "source": "mbpp",
+  "kind": "sft",
+  "manifest_fingerprint": "b141a30b4cec0defb7fec941a2a3d7422d151e35770f4956205a0cedae0f0bb5",
+  "pipeline_counts": {
+    "raw": 474,
+    "empty": 0,
+    "filtered": 0,
+    "duplicates": 0,
+    "contaminated": 5,
+    "train": 446,
+    "val": 23
+  },
+  "sample_size": 100,
+  "token_lengths": {
+    "min": 62,
+    "median": 142,
+    "p90": 275,
+    "max": 935
+  },
+  "samples": [
+    {
+      "tokens": 279,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the difference between highest and least frequencies in a given array.\\nYour code should pass this test:\\nassert find_Diff([1,1,2,2,7,8,4,5,1,4],10) == 2\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_Diff(arr,n): \\n    arr.sort()  \\n    count = 0; max_count = 0; min_count = n \\n    for i in range(0,(n-1)): \\n        if arr[i] == arr[i + 1]: \\n            count += 1\\n            continue\\n        else: \\n            max_count = max(max_count,count) \\n            min_count = min(min_count,count) \\n            count = 0\\n    return max_count - min_count \\n```\"}]}"
+    },
+    {
+      "tokens": 100,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to count the number of lists in a given number of lists.\\nYour code should pass this test:\\nassert count_list([[1, 3], [5, 7], [9, 11], [13, 15, 17]]) == 4\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef count_list(input_list): \\n    return len(input_list)\\n```\"}]}"
+    },
+    {
+      "tokens": 168,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to count the pairs of reverse strings in the given string list.\\nYour code should pass this test:\\nassert count_reverse_pairs([\\\"julia\\\", \\\"best\\\", \\\"tseb\\\", \\\"for\\\", \\\"ailuj\\\"])== '2'\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef count_reverse_pairs(test_list):\\n  res = sum([1 for idx in range(0, len(test_list)) for idxn in range(idx, len( \\n\\ttest_list)) if test_list[idxn] == str(''.join(list(reversed(test_list[idx]))))]) \\n  return str(res)\\n```\"}]}"
+    },
+    {
+      "tokens": 109,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find sum of inverse of divisors.\\nYour code should pass this test:\\nassert Sum_of_Inverse_Divisors(6,12) == 2\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef Sum_of_Inverse_Divisors(N,Sum): \\n    ans = float(Sum)*1.0 /float(N);  \\n    return round(ans,2); \\n```\"}]}"
+    },
+    {
+      "tokens": 140,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert the given string of float type into tuple.\\nYour code should pass this test:\\nassert float_to_tuple(\\\"1.2, 1.3, 2.3, 2.4, 6.5\\\") == (1.2, 1.3, 2.3, 2.4, 6.5)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef float_to_tuple(test_str):\\n  res = tuple(map(float, test_str.split(', ')))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 79,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to reverse words in a given string.\\nYour code should pass this test:\\nassert reverse_words(\\\"python program\\\")==(\\\"program python\\\")\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef reverse_words(s):\\n        return ' '.join(reversed(s.split()))\\n```\"}]}"
+    },
+    {
+      "tokens": 197,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find perfect squares between two given numbers.\\nYour code should pass this test:\\nassert perfect_squares(1,30)==[1, 4, 9, 16, 25]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef perfect_squares(a, b):\\n    lists=[]\\n    for i in range (a,b+1):\\n        j = 1;\\n        while j*j <= i:\\n            if j*j == i:\\n                 lists.append(i)  \\n            j = j+1\\n        i = i+1\\n    return lists\\n```\"}]}"
+    },
+    {
+      "tokens": 226,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to count unique keys for each value present in the tuple.\\nYour code should pass this test:\\nassert get_unique([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)] ) == '{4: 4, 2: 3, 1: 2}'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nfrom collections import defaultdict \\ndef get_unique(test_list):\\n  res = defaultdict(list)\\n  for sub in test_list:\\n    res[sub[1]].append(sub[0])\\n  res = dict(res)\\n  res_dict = dict()\\n  for key in res:\\n    res_dict[key] = len(list(set(res[key])))\\n  return (str(res_dict)) \\n```\"}]}"
+    },
+    {
+      "tokens": 226,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find if there is a triplet in the array whose sum is equal to a given value.\\nYour code should pass this test:\\nassert find_triplet_array([1, 4, 45, 6, 10, 8], 6, 22) == (4, 10, 8)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_triplet_array(A, arr_size, sum): \\n\\tfor i in range( 0, arr_size-2): \\n\\t\\tfor j in range(i + 1, arr_size-1): \\n\\t\\t\\tfor k in range(j + 1, arr_size): \\n\\t\\t\\t\\tif A[i] + A[j] + A[k] == sum: \\n\\t\\t\\t\\t\\treturn  A[i],A[j],A[k] \\n\\t\\t\\t\\t\\treturn True\\n\\treturn False\\n```\"}]}"
+    },
+    {
+      "tokens": 99,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to print check if the triangle is scalene or not.\\nYour code should pass this test:\\nassert check_isosceles(6,8,12)==True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef check_isosceles(x,y,z):\\n  if x!=y & y!=z & z!=x:\\n\\t   return True\\n  else:\\n     return False\\n```\"}]}"
+    },
+    {
+      "tokens": 165,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to check whether a given sequence is linear or not.\\nYour code should pass this test:\\nassert Seq_Linear([0,2,4,6,8,10]) == \\\"Linear Sequence\\\"\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef Seq_Linear(seq_nums):\\n  seq_nums = [seq_nums[x] - seq_nums[x-1] for x in range(1, len(seq_nums))]\\n  if len(set(seq_nums)) == 1: \\n    return \\\"Linear Sequence\\\"\\n  else:\\n    return \\\"Non Linear Sequence\\\"\\n```\"}]}"
+    },
+    {
+      "tokens": 119,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert the given string of integers into a tuple.\\nYour code should pass this test:\\nassert str_to_tuple(\\\"1, -5, 4, 6, 7\\\") == (1, -5, 4, 6, 7)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef str_to_tuple(test_str):\\n  res = tuple(map(int, test_str.split(', ')))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 100,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check if the given tuple has any none value or not.\\nYour code should pass this test:\\nassert check_none((10, 4, 5, 6, None)) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef check_none(test_tup):\\n  res = any(map(lambda ele: ele is None, test_tup))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 105,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert the given tuple to a floating-point number.\\nYour code should pass this test:\\nassert tuple_to_float((4, 56)) == 4.56\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef tuple_to_float(test_tup):\\n  res = float('.'.join(str(ele) for ele in test_tup))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 195,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove words from a given list of strings containing a character or string.\\nYour code should pass this test:\\nassert remove_words(['Red color', 'Orange#', 'Green', 'Orange @', \\\"White\\\"],['#', 'color', '@'])==['Red', '', 'Green', 'Orange', 'White']\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_words(list1, charlist):\\n    new_list = []\\n    for line in list1:\\n        new_words = ' '.join([word for word in line.split() if not any([phrase in word for phrase in charlist])])\\n        new_list.append(new_words)\\n    return new_list\\n```\"}]}"
+    },
+    {
+      "tokens": 91,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to check whether every even index contains even numbers of a given list.\\nYour code should pass this test:\\nassert even_position([3,2,1]) == False\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef even_position(nums):\\n\\treturn all(nums[i]%2==i%2 for i in range(len(nums)))\\n```\"}]}"
+    },
+    {
+      "tokens": 234,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the nth super ugly number from a given prime list of size k using heap queue algorithm.\\nYour code should pass this test:\\nassert nth_super_ugly_number(12,[2,7,13,19])==32\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport heapq\\ndef nth_super_ugly_number(n, primes):\\n    uglies = [1]\\n    def gen(prime):\\n        for ugly in uglies:\\n            yield ugly * prime\\n    merged = heapq.merge(*map(gen, primes))\\n    while len(uglies) < n:\\n        ugly = next(merged)\\n        if ugly != uglies[-1]:\\n            uglies.append(ugly)\\n    return uglies[-1]\\n```\"}]}"
+    },
+    {
+      "tokens": 187,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the first digit in factorial of a given number.\\nYour code should pass this test:\\nassert first_Digit(5) == 1\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport math \\ndef first_Digit(n) : \\n    fact = 1\\n    for i in range(2,n + 1) : \\n        fact = fact * i \\n        while (fact % 10 == 0) :  \\n            fact = int(fact / 10) \\n    while (fact >= 10) : \\n        fact = int(fact / 10) \\n    return math.floor(fact) \\n```\"}]}"
+    },
+    {
+      "tokens": 204,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check if the given string starts with a substring using regex.\\nYour code should pass this test:\\nassert check_substring(\\\"dreams for dreams makes life fun\\\", \\\"makes\\\") == 'string doesnt start with the given substring'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re \\ndef check_substring(string, sample) : \\n  if (sample in string): \\n      y = \\\"\\\\A\\\" + sample \\n      x = re.search(y, string) \\n      if x : \\n          return (\\\"string starts with the given substring\\\") \\n      else : \\n          return (\\\"string doesnt start with the given substring\\\") \\n  else : \\n      return (\\\"entered string isnt a substring\\\")\\n```\"}]}"
+    },
+    {
+      "tokens": 153,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove duplicate words from a given list of strings.\\nYour code should pass this test:\\nassert remove_duplic_list([\\\"Python\\\", \\\"Exercises\\\", \\\"Practice\\\", \\\"Solution\\\", \\\"Exercises\\\"])==['Python', 'Exercises', 'Practice', 'Solution']\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_duplic_list(l):\\n    temp = []\\n    for x in l:\\n        if x not in temp:\\n            temp.append(x)\\n    return temp\\n```\"}]}"
+    },
+    {
+      "tokens": 935,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.\\nYour code should pass this test:\\nassert sum_Range_list([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12],8,10) == 29\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef sum_Range_list(nums, m, n):                                                                                                                                                                                                \\n    sum_range = 0                                                                                                                                                                                                         \\n    for i in range(m, n+1, 1):                                                                                                                                                                                        \\n        sum_range += nums[i"
+    },
+    {
+      "tokens": 153,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to count the number of inversions in the given array.\\nYour code should pass this test:\\nassert get_inv_count([1, 20, 6, 4, 5], 5) == 5\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef get_inv_count(arr, n): \\n\\tinv_count = 0\\n\\tfor i in range(n): \\n\\t\\tfor j in range(i + 1, n): \\n\\t\\t\\tif (arr[i] > arr[j]): \\n\\t\\t\\t\\tinv_count += 1\\n\\treturn inv_count \\n```\"}]}"
+    },
+    {
+      "tokens": 162,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find average value of the numbers in a given tuple of tuples.\\nYour code should pass this test:\\nassert average_tuple(((10, 10, 10, 12), (30, 45, 56, 45), (81, 80, 39, 32), (1, 2, 3, 4)))==[30.5, 34.25, 27.0, 23.25]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef average_tuple(nums):\\n    result = [sum(x) / len(x) for x in zip(*nums)]\\n    return result\\n```\"}]}"
+    },
+    {
+      "tokens": 305,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find kth element from the given two sorted arrays.\\nYour code should pass this test:\\nassert find_kth([2, 3, 6, 7, 9], [1, 4, 8, 10], 5, 4, 5) == 6\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_kth(arr1, arr2, m, n, k):\\n\\tsorted1 = [0] * (m + n)\\n\\ti = 0\\n\\tj = 0\\n\\td = 0\\n\\twhile (i < m and j < n):\\n\\t\\tif (arr1[i] < arr2[j]):\\n\\t\\t\\tsorted1[d] = arr1[i]\\n\\t\\t\\ti += 1\\n\\t\\telse:\\n\\t\\t\\tsorted1[d] = arr2[j]\\n\\t\\t\\tj += 1\\n\\t\\td += 1\\n\\twhile (i < m):\\n\\t\\tsorted1[d] = arr1[i]\\n\\t\\td += 1\\n\\t\\ti += 1\\n\\twhile (j < n):\\n\\t\\tsorted1[d] = arr2[j]\\n\\t\\td += 1\\n\\t\\tj += 1\\n\\treturn sorted1[k - 1]\\n```\"}]}"
+    },
+    {
+      "tokens": 148,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to interchange the first and last elements in a list.\\nYour code should pass this test:\\nassert swap_List([12, 35, 9, 56, 24]) == [24, 35, 9, 56, 12]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef swap_List(newList): \\n    size = len(newList) \\n    temp = newList[0] \\n    newList[0] = newList[size - 1] \\n    newList[size - 1] = temp  \\n    return newList \\n```\"}]}"
+    },
+    {
+      "tokens": 78,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to copy a list from a singleton tuple.\\nYour code should pass this test:\\nassert lcopy([1, 2, 3]) == [1, 2, 3]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef lcopy(xs):\\n  return xs[:]\\n```\"}]}"
+    },
+    {
+      "tokens": 142,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to choose points from two ranges such that no point lies in both the ranges.\\nYour code should pass this test:\\nassert find_Points(5,10,1,5) == (1,10)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_Points(l1,r1,l2,r2): \\n    x = min(l1,l2) if (l1 != l2) else -1\\n    y = max(r1,r2) if (r1 != r2) else -1\\n    return (x,y)\\n```\"}]}"
+    },
+    {
+      "tokens": 93,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the digit distance between two integers.\\nYour code should pass this test:\\nassert digit_distance_nums(1,2) == 1\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef digit_distance_nums(n1, n2):\\n         return sum(map(int,str(abs(n1-n2))))\\n```\"}]}"
+    },
+    {
+      "tokens": 82,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to convert a string to a list.\\nYour code should pass this test:\\nassert Convert('python program') == ['python','program']\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef Convert(string): \\n    li = list(string.split(\\\" \\\")) \\n    return li \\n```\"}]}"
+    },
+    {
+      "tokens": 88,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove all whitespaces from a string.\\nYour code should pass this test:\\nassert remove_all_spaces('python  program')==('pythonprogram')\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef remove_all_spaces(text):\\n return (re.sub(r'\\\\s+', '',text))\\n```\"}]}"
+    },
+    {
+      "tokens": 264,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the length of the longest increasing subsequence of the given sequence.\\nYour code should pass this test:\\nassert longest_increasing_subsequence([10, 22, 9, 33, 21, 50, 41, 60]) == 5\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef longest_increasing_subsequence(arr): \\n\\tn = len(arr) \\n\\tlongest_increasing_subsequence = [1]*n \\n\\tfor i in range (1 , n): \\n\\t\\tfor j in range(0 , i): \\n\\t\\t\\tif arr[i] > arr[j] and longest_increasing_subsequence[i]< longest_increasing_subsequence[j] + 1 : \\n\\t\\t\\t\\tlongest_increasing_subsequence[i] = longest_increasing_subsequence[j]+1\\n\\tmaximum = 0\\n\\tfor i in range(n): \\n\\t\\tmaximum = max(maximum , longest_increasing_subsequence[i]) \\n\\treturn maximum\\n```\"}]}"
+    },
+    {
+      "tokens": 177,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the average of even numbers till a given even number.\\nYour code should pass this test:\\nassert average_Even(2) == 2\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef average_Even(n) : \\n    if (n% 2!= 0) : \\n        return (\\\"Invalid Input\\\") \\n        return -1  \\n    sm = 0\\n    count = 0\\n    while (n>= 2) : \\n        count = count+1\\n        sm = sm+n \\n        n = n-2\\n    return sm // count \\n```\"}]}"
+    },
+    {
+      "tokens": 120,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to extract values between quotation marks of the given string by using regex.\\nYour code should pass this test:\\nassert extract_quotation('Cortex \\\"A53\\\" Based \\\"multi\\\" tasking \\\"Processor\\\"') == ['A53', 'multi', 'Processor']\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef extract_quotation(text1):\\n  return (re.findall(r'\\\"(.*?)\\\"', text1))\\n```\"}]}"
+    },
+    {
+      "tokens": 109,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to add the given tuple to the given list.\\nYour code should pass this test:\\nassert add_tuple([5, 6, 7], (9, 10)) == [5, 6, 7, 9, 10]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef add_tuple(test_list, test_tup):\\n  test_list += test_tup\\n  return (test_list) \\n```\"}]}"
+    },
+    {
+      "tokens": 363,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the minimum number of platforms required for a railway/bus station.\\nYour code should pass this test:\\nassert find_platform([900, 940, 950, 1100, 1500, 1800],[910, 1200, 1120, 1130, 1900, 2000],6)==3\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_platform(arr, dep, n): \\n    arr.sort() \\n    dep.sort() \\n    plat_needed = 1\\n    result = 1\\n    i = 1\\n    j = 0\\n    while (i < n and j < n): \\n        if (arr[i] <= dep[j]):           \\n            plat_needed+= 1\\n            i+= 1\\n        elif (arr[i] > dep[j]):           \\n            plat_needed-= 1\\n            j+= 1\\n        if (plat_needed > result):  \\n            result = plat_needed           \\n    return result\\n```\"}]}"
+    },
+    {
+      "tokens": 201,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the smallest missing number from the given array.\\nYour code should pass this test:\\nassert find_First_Missing([0,1,2,3],0,3) == 4\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_First_Missing(array,start,end): \\n    if (start > end): \\n        return end + 1\\n    if (start != array[start]): \\n        return start; \\n    mid = int((start + end) / 2) \\n    if (array[mid] == mid): \\n        return find_First_Missing(array,mid+1,end) \\n    return find_First_Missing(array,start,mid) \\n```\"}]}"
+    },
+    {
+      "tokens": 105,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to put spaces between words starting with capital letters in a given string by using regex.\\nYour code should pass this test:\\nassert capital_words_spaces(\\\"Python\\\") == 'Python'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef capital_words_spaces(str1):\\n  return re.sub(r\\\"(\\\\w)([A-Z])\\\", r\\\"\\\\1 \\\\2\\\", str1)\\n```\"}]}"
+    },
+    {
+      "tokens": 124,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the similar elements from the given two tuple lists.\\nYour code should pass this test:\\nassert similar_elements((3, 4, 5, 6),(5, 7, 4, 10)) == (4, 5)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef similar_elements(test_tup1, test_tup2):\\n  res = tuple(set(test_tup1) & set(test_tup2))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 142,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove the nested record from the given tuple.\\nYour code should pass this test:\\nassert remove_nested((1, 5, 7, (4, 6), 10)) == (1, 5, 7, 10)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_nested(test_tup):\\n  res = tuple()\\n  for count, ele in enumerate(test_tup):\\n    if not isinstance(ele, tuple):\\n      res = res + (ele, )\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 79,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove multiple spaces in a string.\\nYour code should pass this test:\\nassert remove_spaces('python  program')==('python program')\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef remove_spaces(text):\\n return (re.sub(' +',' ',text))\\n```\"}]}"
+    },
+    {
+      "tokens": 186,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to assign with each element, its pair elements from other similar pairs in the given tuple.\\nYour code should pass this test:\\nassert assign_elements([(5, 3), (7, 5), (2, 7), (3, 8), (8, 4)] ) == {3: [8], 5: [3], 7: [5], 2: [7], 8: [4], 4: []}\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef assign_elements(test_list):\\n  res = dict()\\n  for key, val in test_list:\\n    res.setdefault(val, [])\\n    res.setdefault(key, []).append(val)\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 95,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to abbreviate 'road' as 'rd.' in a given string.\\nYour code should pass this test:\\nassert road_rd(\\\"ravipadu Road\\\")==('ravipadu Rd.')\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef road_rd(street):\\n  return (re.sub('Road$', 'Rd.', street))\\n```\"}]}"
+    },
+    {
+      "tokens": 159,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove duplicates from a list of lists.\\nYour code should pass this test:\\nassert remove_duplicate([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]])==[[10, 20], [30, 56, 25], [33], [40]] \"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport itertools\\ndef remove_duplicate(list1):\\n list.sort(list1)\\n remove_duplicate = list(list1 for list1,_ in itertools.groupby(list1))\\n return remove_duplicate\\n```\"}]}"
+    },
+    {
+      "tokens": 96,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check if the given tuple contains all valid values or not.\\nYour code should pass this test:\\nassert check_valid((True, True, True, True) ) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef check_valid(test_tup):\\n  res = not any(map(lambda ele: not ele, test_tup))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 112,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check if one tuple is a subset of another tuple.\\nYour code should pass this test:\\nassert check_subset((10, 4, 5, 6), (5, 10)) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef check_subset(test_tup1, test_tup2):\\n  res = set(test_tup2).issubset(test_tup1)\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 158,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to perform chunking of tuples each of size n.\\nYour code should pass this test:\\nassert chunk_tuples((10, 4, 5, 6, 7, 6, 8, 3, 4), 3) == [(10, 4, 5), (6, 7, 6), (8, 3, 4)]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef chunk_tuples(test_tup, N):\\n  res = [test_tup[i : i + N] for i in range(0, len(test_tup), N)]\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 108,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the lateral surface area of a cone.\\nYour code should pass this test:\\nassert lateralsurface_cone(5,12)==204.20352248333654\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport math\\ndef lateralsurface_cone(r,h):\\n  l = math.sqrt(r * r + h * h)\\n  LSA = math.pi * r  * l\\n  return LSA\\n```\"}]}"
+    },
+    {
+      "tokens": 231,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the minimum total path sum in the given triangle.\\nYour code should pass this test:\\nassert min_sum_path([[ 2 ], [3, 9 ], [1, 6, 7 ]]) == 6\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef min_sum_path(A): \\n\\tmemo = [None] * len(A) \\n\\tn = len(A) - 1\\n\\tfor i in range(len(A[n])): \\n\\t\\tmemo[i] = A[n][i] \\n\\tfor i in range(len(A) - 2, -1,-1): \\n\\t\\tfor j in range( len(A[i])): \\n\\t\\t\\tmemo[j] = A[i][j] + min(memo[j], \\n\\t\\t\\t\\t\\t\\t\\t\\t\\tmemo[j + 1]) \\n\\treturn memo[0]\\n```\"}]}"
+    },
+    {
+      "tokens": 212,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to interleave lists of the same length.\\nYour code should pass this test:\\nassert interleave_lists([1,2,3,4,5,6,7],[10,20,30,40,50,60,70],[100,200,300,400,500,600,700])==[1, 10, 100, 2, 20, 200, 3, 30, 300, 4, 40, 400, 5, 50, 500, 6, 60, 600, 7, 70, 700]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef interleave_lists(list1,list2,list3):\\n    result = [el for pair in zip(list1, list2, list3) for el in pair]\\n    return result\\n```\"}]}"
+    },
+    {
+      "tokens": 298,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to sort a list of elements using radix sort.\\nYour code should pass this test:\\nassert radix_sort([15, 79, 25, 68, 37]) == [15, 25, 37, 68, 79]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef radix_sort(nums):\\n    RADIX = 10\\n    placement = 1\\n    max_digit = max(nums)\\n\\n    while placement < max_digit:\\n      buckets = [list() for _ in range( RADIX )]\\n      for i in nums:\\n        tmp = int((i / placement) % RADIX)\\n        buckets[tmp].append(i)\\n      a = 0\\n      for b in range( RADIX ):\\n        buck = buckets[b]\\n        for i in buck:\\n          nums[a] = i\\n          a += 1\\n      placement *= RADIX\\n    return nums\\n```\"}]}"
+    },
+    {
+      "tokens": 126,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the size of the given tuple.\\nYour code should pass this test:\\nassert tuple_size((\\\"A\\\", 1, \\\"B\\\", 2, \\\"C\\\", 3) ) == sys.getsizeof((\\\"A\\\", 1, \\\"B\\\", 2, \\\"C\\\", 3))\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport sys \\ndef tuple_size(tuple_list):\\n  return (sys.getsizeof(tuple_list)) \\n```\"}]}"
+    },
+    {
+      "tokens": 237,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the smallest multiple of the first n numbers.\\nYour code should pass this test:\\nassert smallest_multiple(13)==360360\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef smallest_multiple(n):\\n    if (n<=2):\\n      return n\\n    i = n * 2\\n    factors = [number  for number in range(n, 1, -1) if number * 2 > n]\\n    while True:\\n        for a in factors:\\n            if i % a != 0:\\n                i += n\\n                break\\n            if (a == factors[-1] and i % a == 0):\\n                return i\\n```\"}]}"
+    },
+    {
+      "tokens": 193,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to pack consecutive duplicates of a given list elements into sublists.\\nYour code should pass this test:\\nassert pack_consecutive_duplicates([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4])==[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]]\"}, {\"role\": \"assistant\", \"content\": \"```python\\nfrom itertools import groupby\\ndef pack_consecutive_duplicates(list1):\\n    return [list(group) for key, group in groupby(list1)]\\n```\"}]}"
+    },
+    {
+      "tokens": 62,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the perimeter of a rombus.\\nYour code should pass this test:\\nassert rombus_perimeter(10)==40\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef rombus_perimeter(a):\\n  perimeter=4*a\\n  return perimeter\\n```\"}]}"
+    },
+    {
+      "tokens": 101,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove the parenthesis area in a string.\\nYour code should pass this test:\\nassert remove_parenthesis([\\\"python (chrome)\\\"])==(\\\"python\\\")\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef remove_parenthesis(items):\\n for item in items:\\n    return (re.sub(r\\\" ?\\\\([^)]+\\\\)\\\", \\\"\\\", item))\\n```\"}]}"
+    },
+    {
+      "tokens": 100,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to convert a list of multiple integers into a single integer.\\nYour code should pass this test:\\nassert convert([1,2,3]) == 123\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef convert(list): \\n    s = [str(i) for i in list] \\n    res = int(\\\"\\\".join(s))  \\n    return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 279,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the maximum element in a sorted and rotated array.\\nYour code should pass this test:\\nassert find_Max([2,3,5,6,9],0,4) == 9\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_Max(arr,low,high): \\n    if (high < low): \\n        return arr[0] \\n    if (high == low): \\n        return arr[low] \\n    mid = low + (high - low) // 2 \\n    if (mid < high and arr[mid + 1] < arr[mid]): \\n        return arr[mid] \\n    if (mid > low and arr[mid] < arr[mid - 1]): \\n        return arr[mid - 1]  \\n    if (arr[low] > arr[mid]): \\n        return find_Max(arr,low,mid - 1) \\n    else: \\n        return find_Max(arr,mid + 1,high) \\n```\"}]}"
+    },
+    {
+      "tokens": 165,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to add a minimum number such that the sum of array becomes even.\\nYour code should pass this test:\\nassert min_Num([1,2,3,4,5,6,7,8,9],9) == 1\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef min_Num(arr,n):  \\n    odd = 0\\n    for i in range(n): \\n        if (arr[i] % 2): \\n            odd += 1 \\n    if (odd % 2): \\n        return 1\\n    return 2\\n```\"}]}"
+    },
+    {
+      "tokens": 158,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to zip two given lists of lists.\\nYour code should pass this test:\\nassert zip_list([[1, 3], [5, 7], [9, 11]] ,[[2, 4], [6, 8], [10, 12, 14]] )==[[1, 3, 2, 4], [5, 7, 6, 8], [9, 11, 10, 12, 14]]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef zip_list(list1,list2):  \\n result = list(map(list.__add__, list1, list2)) \\n return result\\n```\"}]}"
+    },
+    {
+      "tokens": 161,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs by using regex.\\nYour code should pass this test:\\nassert find_literals('The quick brown fox jumps over the lazy dog.', 'fox') == ('fox', 16, 19)\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\npattern = 'fox'\\ntext = 'The quick brown fox jumps over the lazy dog.'\\ndef find_literals(text, pattern):\\n  match = re.search(pattern, text)\\n  s = match.start()\\n  e = match.end()\\n  return (match.re.pattern, s, e)\\n```\"}]}"
+    },
+    {
+      "tokens": 131,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to replace whitespaces with an underscore and vice versa in a given string by using regex.\\nYour code should pass this test:\\nassert replace_spaces('Jumanji The Jungle') == 'Jumanji_The_Jungle'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ntext = 'Python Exercises'\\ndef replace_spaces(text):\\n  text =text.replace (\\\" \\\", \\\"_\\\")\\n  return (text)\\n  text =text.replace (\\\"_\\\", \\\" \\\")\\n  return (text)\\n```\"}]}"
+    },
+    {
+      "tokens": 126,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.\\nYour code should pass this test:\\nassert check_greater((10, 4, 5), (13, 5, 18)) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef check_greater(test_tup1, test_tup2):\\n  res = all(x < y for x, y in zip(test_tup1, test_tup2))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 102,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to extract values between quotation marks of a string.\\nYour code should pass this test:\\nassert extract_values('\\\"Python\\\", \\\"PHP\\\", \\\"Java\\\"')==['Python', 'PHP', 'Java']\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef extract_values(text):\\n return (re.findall(r'\\\"(.*?)\\\"', text))\\n```\"}]}"
+    },
+    {
+      "tokens": 143,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to remove particular data type elements from the given tuple.\\nYour code should pass this test:\\nassert remove_datatype((4, 5, 4, 7.7, 1.2), int) == [7.7, 1.2]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_datatype(test_tuple, data_type):\\n  res = []\\n  for ele in test_tuple:\\n    if not isinstance(ele, data_type):\\n      res.append(ele)\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 130,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find even numbers from a mixed list.\\nYour code should pass this test:\\nassert Split([1,2,3,4,5]) == [2,4]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef Split(list): \\n    ev_li = [] \\n    for i in list: \\n        if (i % 2 == 0): \\n            ev_li.append(i)  \\n    return ev_li\\n```\"}]}"
+    },
+    {
+      "tokens": 204,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to substract the elements of the given nested tuples.\\nYour code should pass this test:\\nassert substract_elements(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((-5, -4), (1, -4), (1, 8), (-6, 7))\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef substract_elements(test_tup1, test_tup2):\\n  res = tuple(tuple(a - b for a, b in zip(tup1, tup2))\\n   for tup1, tup2 in zip(test_tup1, test_tup2))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 118,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to check whether the given key is present in the dictionary or not.\\nYour code should pass this test:\\nassert is_key_present({1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60},5)==True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef is_key_present(d,x):\\n  if x in d:\\n    return True\\n  else:\\n     return False\\n```\"}]}"
+    },
+    {
+      "tokens": 137,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert tuple string to integer tuple.\\nYour code should pass this test:\\nassert tuple_str_int(\\\"(7, 8, 9)\\\") == (7, 8, 9)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef tuple_str_int(test_str):\\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 251,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to count those characters which have vowels as their neighbors in the given string.\\nYour code should pass this test:\\nassert count_vowels('bestinstareels') == 7\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef count_vowels(test_str):\\n  res = 0\\n  vow_list = ['a', 'e', 'i', 'o', 'u']\\n  for idx in range(1, len(test_str) - 1):\\n    if test_str[idx] not in vow_list and (test_str[idx - 1] in vow_list or test_str[idx + 1] in vow_list):\\n      res += 1\\n  if test_str[0] not in vow_list and test_str[1] in vow_list:\\n    res += 1\\n  if test_str[-1] not in vow_list and test_str[-2] in vow_list:\\n    res += 1\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 103,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to select the nth items of a list.\\nYour code should pass this test:\\nassert nth_items([1, 2, 3, 4, 5, 6, 7, 8, 9],2)==[1, 3, 5, 7, 9] \"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef nth_items(list,n):\\n return list[::n]\\n```\"}]}"
+    },
+    {
+      "tokens": 307,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert an integer into a roman numeral.\\nYour code should pass this test:\\nassert int_to_roman(1)==(\\\"I\\\")\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef int_to_roman( num):\\n        val = [1000, 900, 500, 400,100, 90, 50, 40,10, 9, 5, 4,1]\\n        syb = [\\\"M\\\", \\\"CM\\\", \\\"D\\\", \\\"CD\\\",\\\"C\\\", \\\"XC\\\", \\\"L\\\", \\\"XL\\\",\\\"X\\\", \\\"IX\\\", \\\"V\\\", \\\"IV\\\",\\\"I\\\"]\\n        roman_num = ''\\n        i = 0\\n        while  num > 0:\\n            for _ in range(num // val[i]):\\n                roman_num += syb[i]\\n                num -= val[i]\\n            i += 1\\n        return roman_num\\n```\"}]}"
+    },
+    {
+      "tokens": 190,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to count the pairs with xor as an odd number.\\nYour code should pass this test:\\nassert find_Odd_Pair([5,4,7,2,1],5) == 6\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef find_Odd_Pair(A,N) : \\n    oddPair = 0\\n    for i in range(0,N) :  \\n        for j in range(i+1,N) :  \\n            if ((A[i] ^ A[j]) % 2 != 0):  \\n                oddPair+=1  \\n    return oddPair  \\n```\"}]}"
+    },
+    {
+      "tokens": 109,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to count number of cubes of size k in a cube of size n.\\nYour code should pass this test:\\nassert No_of_cubes(2,1) == 8\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef No_of_cubes(N,K):\\n    No = 0\\n    No = (N - K + 1)\\n    No = pow(No, 3)\\n    return No\\n```\"}]}"
+    },
+    {
+      "tokens": 199,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.\\nYour code should pass this test:\\nassert super_seq(\\\"AGGTAB\\\", \\\"GXTXAYB\\\", 6, 7) == 9\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef super_seq(X, Y, m, n):\\n\\tif (not m):\\n\\t\\treturn n\\n\\tif (not n):\\n\\t\\treturn m\\n\\tif (X[m - 1] == Y[n - 1]):\\n\\t\\treturn 1 + super_seq(X, Y, m - 1, n - 1)\\n\\treturn 1 + min(super_seq(X, Y, m - 1, n),\\tsuper_seq(X, Y, m, n - 1))\\n```\"}]}"
+    },
+    {
+      "tokens": 371,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert rgb color to hsv color.\\nYour code should pass this test:\\nassert rgb_to_hsv(255, 255, 255)==(0, 0.0, 100.0)\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef rgb_to_hsv(r, g, b):\\n    r, g, b = r/255.0, g/255.0, b/255.0\\n    mx = max(r, g, b)\\n    mn = min(r, g, b)\\n    df = mx-mn\\n    if mx == mn:\\n        h = 0\\n    elif mx == r:\\n        h = (60 * ((g-b)/df) + 360) % 360\\n    elif mx == g:\\n        h = (60 * ((b-r)/df) + 120) % 360\\n    elif mx == b:\\n        h = (60 * ((r-g)/df) + 240) % 360\\n    if mx == 0:\\n        s = 0\\n    else:\\n        s = (df/mx)*100\\n    v = mx*100\\n    return h, s, v\\n```\"}]}"
+    },
+    {
+      "tokens": 114,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to remove even numbers from a given list.\\nYour code should pass this test:\\nassert remove_even([1,3,5,2]) == [1,3,5]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_even(l):\\n    for i in l:\\n        if i % 2 == 0:\\n            l.remove(i)\\n    return l\\n```\"}]}"
+    },
+    {
+      "tokens": 115,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to extract a specified column from a given nested list.\\nYour code should pass this test:\\nassert extract_column([[1, 2, 3], [2, 4, 5], [1, 1, 1]],0)==[1, 2, 1]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef extract_column(list1, n):\\n   result = [i.pop(n) for i in list1]\\n   return result \\n```\"}]}"
+    },
+    {
+      "tokens": 119,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the minimum difference in the tuple pairs of given tuples.\\nYour code should pass this test:\\nassert min_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 1\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef min_difference(test_list):\\n  temp = [abs(b - a) for a, b in test_list]\\n  res = min(temp)\\n  return (res) \\n```\"}]}"
+    },
+    {
+      "tokens": 97,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to locate the right insertion point for a specified value in sorted order.\\nYour code should pass this test:\\nassert right_insertion([1,2,4,5],6)==4\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport bisect\\ndef right_insertion(a, x):\\n    i = bisect.bisect_right(a, x)\\n    return i\\n```\"}]}"
+    },
+    {
+      "tokens": 89,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to access dictionary key’s element by index.\\nYour code should pass this test:\\nassert access_key({'physics': 80, 'math': 90, 'chemistry': 86},0)== 'physics'\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef access_key(ditionary,key):\\n  return list(ditionary)[key]\\n```\"}]}"
+    },
+    {
+      "tokens": 279,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find n-th rencontres number.\\nYour code should pass this test:\\nassert rencontres_number(7, 2) == 924\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef binomial_coeffi(n, k): \\n\\tif (k == 0 or k == n): \\n\\t\\treturn 1\\n\\treturn (binomial_coeffi(n - 1, k - 1) \\n\\t\\t+ binomial_coeffi(n - 1, k)) \\ndef rencontres_number(n, m): \\n\\tif (n == 0 and m == 0): \\n\\t\\treturn 1\\n\\tif (n == 1 and m == 0): \\n\\t\\treturn 0\\n\\tif (m == 0): \\n\\t\\treturn ((n - 1) * (rencontres_number(n - 1, 0)+ rencontres_number(n - 2, 0))) \\n\\treturn (binomial_coeffi(n, m) * rencontres_number(n - m, 0))\\n```\"}]}"
+    },
+    {
+      "tokens": 133,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find all adverbs and their positions in a given sentence by using regex.\\nYour code should pass this test:\\nassert find_adverbs(\\\"Clearly, he has no excuse for such behavior.\\\") == '0-7: Clearly'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef find_adverbs(text):\\n  for m in re.finditer(r\\\"\\\\w+ly\\\", text):\\n    return ('%d-%d: %s' % (m.start(), m.end(), m.group(0)))\\n```\"}]}"
+    },
+    {
+      "tokens": 265,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the maximum sum of subsequences of given array with no adjacent elements.\\nYour code should pass this test:\\nassert max_sum_subseq([1, 2, 9, 4, 5, 0, 4, 11, 6]) == 26\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef max_sum_subseq(A):\\n    n = len(A)\\n    if n == 1:\\n        return A[0]\\n    look_up = [None] * n\\n    look_up[0] = A[0]\\n    look_up[1] = max(A[0], A[1])\\n    for i in range(2, n):\\n        look_up[i] = max(look_up[i - 1], look_up[i - 2] + A[i])\\n        look_up[i] = max(look_up[i], A[i])\\n    return look_up[n - 1]\\n```\"}]}"
+    },
+    {
+      "tokens": 206,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the number which occurs for odd number of times in the given array.\\nYour code should pass this test:\\nassert get_odd_occurence([2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2], 13) == 5\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef get_odd_occurence(arr, arr_size):\\n  for i in range(0, arr_size):\\n    count = 0\\n    for j in range(0, arr_size):\\n      if arr[i] == arr[j]:\\n        count += 1\\n    if (count % 2 != 0):\\n      return arr[i]\\n  return -1\\n```\"}]}"
+    },
+    {
+      "tokens": 108,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to check whether a sequence of numbers has an increasing trend or not.\\nYour code should pass this test:\\nassert increasing_trend([1,2,3,4]) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef increasing_trend(nums):\\n    if (sorted(nums)== nums):\\n        return True\\n    else:\\n        return False\\n```\"}]}"
+    },
+    {
+      "tokens": 275,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.\\nYour code should pass this test:\\nassert sort_by_dnf([1,2,0,1,0,1,2,1,1], 9) == [0, 0, 1, 1, 1, 1, 1, 2, 2]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef sort_by_dnf(arr, n):\\n  low=0\\n  mid=0\\n  high=n-1\\n  while mid <= high:\\n    if arr[mid] == 0:\\n      arr[low], arr[mid] = arr[mid], arr[low]\\n      low = low + 1\\n      mid = mid + 1\\n    elif arr[mid] == 1:\\n      mid = mid + 1\\n    else:\\n      arr[mid], arr[high] = arr[high], arr[mid]\\n      high = high - 1\\n  return arr\\n```\"}]}"
+    },
+    {
+      "tokens": 92,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert the given tuples into set.\\nYour code should pass this test:\\nassert tuple_to_set(('x', 'y', 'z') ) == {'y', 'x', 'z'}\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef tuple_to_set(t):\\n  s = set(t)\\n  return (s) \\n```\"}]}"
+    },
+    {
+      "tokens": 167,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the length of the last word in a given string.\\nYour code should pass this test:\\nassert length_Of_Last_Word(\\\"python language\\\") == 8\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef length_Of_Last_Word(a): \\n    l = 0\\n    x = a.strip() \\n    for i in range(len(x)): \\n        if x[i] == \\\" \\\": \\n            l = 0\\n        else: \\n            l += 1\\n    return l \\n```\"}]}"
+    },
+    {
+      "tokens": 112,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to access multiple elements of specified index from a given list.\\nYour code should pass this test:\\nassert access_elements([2,3,8,4,7,9],[0,3,5]) == [2, 4, 9]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef access_elements(nums, list_index):\\n    result = [nums[i] for i in list_index]\\n    return result\\n```\"}]}"
+    },
+    {
+      "tokens": 377,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the longest common subsequence for the given three string sequence.\\nYour code should pass this test:\\nassert lcs_of_three('AGGT12', '12TXAYB', '12XBA', 6, 7, 5) == 2\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef lcs_of_three(X, Y, Z, m, n, o): \\n\\tL = [[[0 for i in range(o+1)] for j in range(n+1)] \\n\\t\\tfor k in range(m+1)] \\n\\tfor i in range(m+1): \\n\\t\\tfor j in range(n+1): \\n\\t\\t\\tfor k in range(o+1): \\n\\t\\t\\t\\tif (i == 0 or j == 0 or k == 0): \\n\\t\\t\\t\\t\\tL[i][j][k] = 0\\n\\t\\t\\t\\telif (X[i-1] == Y[j-1] and\\n\\t\\t\\t\\t\\tX[i-1] == Z[k-1]): \\n\\t\\t\\t\\t\\tL[i][j][k] = L[i-1][j-1][k-1] + 1\\n\\t\\t\\t\\telse: \\n\\t\\t\\t\\t\\tL[i][j][k] = max(max(L[i-1][j][k], \\n\\t\\t\\t\\t\\tL[i][j-1][k]), \\n\\t\\t\\t\\t\\t\\t\\t\\t\\tL[i][j][k-1]) \\n\\treturn L[m][n][o]\\n```\"}]}"
+    },
+    {
+      "tokens": 113,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find all words which are at least 4 characters long in a string by using regex.\\nYour code should pass this test:\\nassert find_char_long('Please move back to stream') == ['Please', 'move', 'back', 'stream']\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport re\\ndef find_char_long(text):\\n  return (re.findall(r\\\"\\\\b\\\\w{4,}\\\\b\\\", text))\\n```\"}]}"
+    },
+    {
+      "tokens": 150,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the frequency of each element in the given list.\\nYour code should pass this test:\\nassert freq_element((4, 5, 4, 5, 6, 6, 5, 5, 4) ) == '{4: 3, 5: 4, 6: 2}'\"}, {\"role\": \"assistant\", \"content\": \"```python\\nfrom collections import defaultdict \\ndef freq_element(test_tup):\\n  res = defaultdict(int)\\n  for ele in test_tup:\\n    res[ele] += 1\\n  return (str(dict(res))) \\n```\"}]}"
+    },
+    {
+      "tokens": 135,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to convert polar coordinates to rectangular coordinates.\\nYour code should pass this test:\\nassert polar_rect(3,4)==((5.0, 0.9272952180016122), (-2+2.4492935982947064e-16j))\"}, {\"role\": \"assistant\", \"content\": \"```python\\nimport cmath\\ndef polar_rect(x,y):\\n cn = complex(x,y)\\n cn=cmath.polar(cn)\\n cn1 = cmath.rect(2, cmath.pi)\\n return (cn,cn1)\\n```\"}]}"
+    },
+    {
+      "tokens": 125,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the largest postive number from the given list.\\nYour code should pass this test:\\nassert largest_pos([1,2,3,4,-1]) == 4\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef largest_pos(list1): \\n    max = list1[0] \\n    for x in list1: \\n        if x > max : \\n             max = x  \\n    return max\\n```\"}]}"
+    },
+    {
+      "tokens": 121,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to check whether the two numbers differ at one bit position only or not.\\nYour code should pass this test:\\nassert differ_At_One_Bit_Pos(13,9) == True\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef is_Power_Of_Two (x): \\n    return x and (not(x & (x - 1))) \\ndef differ_At_One_Bit_Pos(a,b): \\n    return is_Power_Of_Two(a ^ b)\\n```\"}]}"
+    },
+    {
+      "tokens": 126,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to find the length of the shortest word.\\nYour code should pass this test:\\nassert len_log([\\\"win\\\",\\\"lose\\\",\\\"great\\\"]) == 3\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef len_log(list1):\\n    min=len(list1[0])\\n    for i in list1:\\n        if len(i)<min:\\n            min=len(i)\\n    return min\\n```\"}]}"
+    },
+    {
+      "tokens": 207,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to iterate over all pairs of consecutive items in a given list.\\nYour code should pass this test:\\nassert pair_wise([1,1,2,3,3,4,4,5])==[(1, 1), (1, 2), (2, 3), (3, 3), (3, 4), (4, 4), (4, 5)]\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef pair_wise(l1):\\n    temp = []\\n    for i in range(len(l1) - 1):\\n        current_element, next_element = l1[i], l1[i + 1]\\n        x = (current_element, next_element)\\n        temp.append(x)\\n    return temp\\n```\"}]}"
+    },
+    {
+      "tokens": 148,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to check whether the given two numbers have same number of digits or not.\\nYour code should pass this test:\\nassert same_Length(12,1) == False\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef same_Length(A,B): \\n    while (A > 0 and B > 0): \\n        A = A / 10; \\n        B = B / 10; \\n    if (A == 0 and B == 0): \\n        return True; \\n    return False; \\n```\"}]}"
+    },
+    {
+      "tokens": 110,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a function to find the cumulative sum of all the values that are present in the given tuple list.\\nYour code should pass this test:\\nassert cummulative_sum([(1, 3), (5, 6, 7), (2, 6)]) == 30\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef cummulative_sum(test_list):\\n  res = sum(map(sum, test_list))\\n  return (res)\\n```\"}]}"
+    },
+    {
+      "tokens": 78,
+      "preview": "{\"messages\": [{\"role\": \"user\", \"content\": \"Write a python function to remove spaces from a given string.\\nYour code should pass this test:\\nassert remove_spaces(\\\"a b c\\\") == \\\"abc\\\"\"}, {\"role\": \"assistant\", \"content\": \"```python\\ndef remove_spaces(str1):\\n  str1 = str1.replace(' ','')\\n  return str1\\n```\"}]}"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "run_id": "rl_codeparrot_ast_mixed40",
+  "hypothesis": "Fixed RL improves lower-budget hybrid SFT accuracy",
+  "settings": {},
+  "evaluation": {
+    "model": "rl:rl_codeparrot_ast_mixed40",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.02197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.425
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.65
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.22448979591836735
+        }
+      },
+      "families": {
+        "code": 0.22348901098901097,
+        "math": 0.4372448979591837
+      },
+      "final_score": 0.33036695447409736,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 129.17868338557994,
+        "max": 597,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 28825302972.188087
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 1.0224174872553062e+18,
+      "sft_flops": 3.448630413361152e+16,
+      "rl_flops": 4.204613886941621e+16,
+      "total_flops": 1.098949930258334e+18,
+      "fraction_of_budget": 0.36631664341944464,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "run_id": "d14_c1_ast_hard_fine_tinygsm",
+  "hypothesis": "More depth at similar FLOPs improves math and code accuracy",
+  "settings": {},
+  "evaluation": {
+    "model": "sft:d14_c1_ast_hard_fine_tinygsm",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.06593406593406594
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.41
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.035
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.1836734693877551
+        }
+      },
+      "families": {
+        "code": 0.23796703296703295,
+        "math": 0.10933673469387756
+      },
+      "final_score": 0.17365188383045527,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 173.8808777429467,
+        "max": 589,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 58130653433.07837
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 1.0037144139595776e+18,
+      "sft_flops": 5.07831697539072e+16,
+      "rl_flops": 0.0,
+      "total_flops": 1.0544975837134848e+18,
+      "fraction_of_budget": 0.3514991945711616,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  }
+}

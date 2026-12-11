@@ -1,0 +1,60 @@
+{
+  "run_id": "rl_ast_functions_sft40",
+  "hypothesis": "Earlier function SFT checkpoint improves fixed RL outcome",
+  "settings": {},
+  "evaluation": {
+    "model": "rl:rl_ast_functions_sft40",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.02197802197802198
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.27
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.375
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.08163265306122448
+        }
+      },
+      "families": {
+        "code": 0.145989010989011,
+        "math": 0.22831632653061223
+      },
+      "final_score": 0.18715266875981162,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 167.68652037617554,
+        "max": 802,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 37745990618.48276
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 1.0224174872553062e+18,
+      "sft_flops": 1.622884900405248e+16,
+      "rl_flops": 4.311136778626195e+16,
+      "total_flops": 1.0817577040456207e+18,
+      "fraction_of_budget": 0.36058590134854024,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "run_id": "rl_ast_stage2_short_math_mixed40",
+  "hypothesis": "A focused final SFT stage improves short math or general Python after fixed RL",
+  "settings": {},
+  "evaluation": {
+    "model": "rl:rl_ast_stage2_short_math_mixed40",
+    "config": {
+      "num_samples": 1,
+      "temperature": 0.0,
+      "top_k": 50,
+      "max_new_tokens": 512,
+      "math_aggregation": "first",
+      "code_selection": "first"
+    },
+    "suite": "data/val",
+    "summary": {
+      "subsets": {
+        "code/mbpp_easy": {
+          "n": 91,
+          "accuracy": 0.01098901098901099
+        },
+        "code/python_math": {
+          "n": 200,
+          "accuracy": 0.415
+        },
+        "math/arithmetic": {
+          "n": 200,
+          "accuracy": 0.715
+        },
+        "math/gsm8k_easy": {
+          "n": 147,
+          "accuracy": 0.17006802721088435
+        }
+      },
+      "families": {
+        "code": 0.2129945054945055,
+        "math": 0.44253401360544214
+      },
+      "final_score": 0.3277642595499738,
+      "num_problems": 638,
+      "inference_tokens_per_problem": {
+        "mean": 137.83385579937305,
+        "max": 627,
+        "allowance": 16384,
+        "over_allowance": 0
+      },
+      "inference_flops_per_problem": 30792737904.0
+    },
+    "budget": {
+      "budget_flops": 3e+18,
+      "pretrain_flops": 1.0224174872553062e+18,
+      "sft_flops": 3.448630413361152e+16,
+      "rl_flops": 4.248940139044469e+16,
+      "total_flops": 1.0993931927793624e+18,
+      "fraction_of_budget": 0.3664643975931208,
+      "within_budget": true,
+      "data_flops": 0.0
+    }
+  }
+}

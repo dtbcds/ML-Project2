@@ -1,0 +1,11 @@
+{
+  "pretrain": {
+    "fineweb_edu": {
+      "registry": "fineweb",
+      "num_shards": 4,
+      "filter": "web_filter:educational",
+      "data_flops": 325425598308062446,
+      "notes": "HuggingFaceFW/fineweb-edu-classifier@284663cbb2dabf9bda30d8f8cc49601251ee1631; score >= 2; sha256 a1f579e7ae387112bfe2703c7daa8a1d47b8170998ae095dcd3fd5a8475d29fa"
+    }
+  }
+}
