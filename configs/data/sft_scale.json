@@ -1,0 +1,7 @@
+{
+  "comment": "Larger catalog SFT sources for the SFT scale-up arms (runs/slurm_variance_scale.sh). Score tinygsm_scale with: python -m scripts.score_sft --source tinygsm_scale --domain code",
+  "sft": {
+    "tinygsm_scale": {"registry": "tinygsm", "max_docs": 300000},
+    "metamath_scale": {"registry": "metamathqa", "max_docs": 100000}
+  }
+}
