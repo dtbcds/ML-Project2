@@ -1,0 +1,233 @@
+\documentclass[10pt,conference,compsocconf]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,array}
+\raggedbottom
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\pct}{\%}
+\newcommand{\run}[1]{\nolinkurl{#1}}
+\begin{document}
+\title{Choosing a Starting Point for Reinforcement Learning\\under a Compute Budget}
+\author{\IEEEauthorblockN{Dany Moukaddam (378920) \qquad Alexandre Hatem (381642) \qquad Antoine Bastide (375407)}
+\IEEEauthorblockA{EPFL \quad CS-433 Machine Learning \quad Project 2 -- Build Your Own LLM}}
+\maketitle
+\begin{abstract}
+We trained a small language model from scratch for arithmetic, word problems and Python programming. Ranking models after supervised fine-tuning (SFT) would have led us to discard our best checkpoint. Adding Python functions lowered validation accuracy by 3.37 percentage points at that stage. After the same reinforcement learning (RL) token budget, the ordering reversed. The function mixture led by 3.87 points and reached 36.91\% using 36.63\% of the allowed training FLOPs. It solved half the mathematical Python problems, yet its only passing general Python solution returned a constant. We use paired answers to examine what changed and why we stopped training early.
+\end{abstract}
+
+\section{Introduction}
+Our run of the course baseline~\cite{course} scored 5.68\%. It solved three of 200 arithmetic problems and none of the 91 general Python tasks. The baseline used only 35.23\% of our training allowance, so we could train longer, change the examples, or spend more on post-training. We began with the data because a small model let us compare several mixtures cheaply.
+
+Scaling laws relate model size and training tokens to pretraining loss~\cite{hoffmann}. Our selection criterion was accuracy after post-training. We tested two assumptions along the way. Would the order of examples matter, as suggested by curriculum learning~\cite{bengio}? Would an SFT model that solved more problems also give us a better starting point for the course's group-relative RL procedure~\cite{deepseek}?
+
+\section{Models and methods}
+\subsection{Task, evaluation, and compute}
+All reported numbers are \emph{validation} results on 638 problems: arithmetic ($n=200$), GSM8K easy ($147$), mathematical Python ($200$), and MBPP easy ($91$). These derive from the arithmetic tasks, GSM8K, MAWPS, and MBPP benchmarks~\cite{brown,cobbe,mawps,austin}. We generate one greedy answer per problem using the provided prompts, answer extraction, calculator behaviour, and code execution tests. We allow up to 512 new tokens. The score is
+\begin{equation}
+ S=\tfrac14(A_{\mathrm{arith}}+A_{\mathrm{GSM}}+A_{\mathrm{PyMath}}+A_{\mathrm{MBPP}}).
+\end{equation}
+Each subset has equal weight despite different sizes. We report subset accuracies and express differences in percentage points (pp).
+
+We sum training costs along the selected model's ancestry.
+\begin{equation}
+ C_{\mathrm{train}}=C_{\mathrm{pre}}+C_{\mathrm{SFT}}+C_{\mathrm{RL}}\leq B,
+ \quad B=3\times10^{18}.
+\end{equation}
+We count both rollouts and updates in the checkpoint ledger. The fixed RL procedure samples 16 completions per problem at temperature 1 (top 50) and centers each reward on the group mean. If all 16 answers fail, that problem provides no relative signal. Model-based data selection is declared separately as $C_{\mathrm{data}}$, and evaluation is outside the training budget.
+
+\subsection{Foundation and data}
+We use the course's nanochat-based implementation~\cite{nanochat,course}, random weight initialization, fixed tokenizer, and Muon/AdamW optimizers. Our main model (d12) has 12 Transformer layers, width 768, context 1,024, and full attention. Its pretraining run uses 2,520 updates of 512 sequences, or approximately 1.32 billion tokens. Unless stated otherwise, d12 SFT runs use 85 updates with the same sequence batch and context. Appendix~\ref{app:recipe} records the script-level settings.
+
+Data come from the permitted catalog. Our balanced pretraining mixture is FineWeb/\allowbreak FineMath/\allowbreak CodeParrot with weights 0.34/0.33/0.33. The main SFT mixture uses GSM8K, MBPP, TinyGSM, and SmolTalk with weights 4/8/1/1. These SFT weights specify source repetition, not normalized token fractions. The standard preparation pipeline deduplicates, removes benchmark-overlapping documents, splits data, and fingerprints sources. We retain this pipeline and implement selection filters outside it.
+
+\subsection{Difficulty and ordering}
+We used structural complexity as an inexpensive approximation to difficulty. Math features count numerical quantities, heuristic solution steps, and solution length. Code features measure AST size, depth, control flow, and solution length. Raw counts have different scales. For $n$ valid examples from one source and $k$ features, we used
+\begin{equation}
+ d_i=\frac{1}{kn}\sum_{j=1}^{k}\sum_{\ell=1}^{n}
+ \mathbf{1}\{x_{\ell j}<x_{ij}\}.
+\end{equation}
+Ties get the same rank. We split the sorted scores into thirds, breaking ties by row index. Empty, overlong, and unparsable scored examples are excluded, with separate examples held out for adaptive probes.
+
+For each seed we kept the sequence of source labels fixed and changed the order within each source. Hard-first visits the most complex third first. Our hybrid version also sorts each TinyGSM bucket by decreasing $d_i$. We shuffle unscored sources. Adaptive sampling instead draws with replacement using loss or learning progress, so it changes exposure as well as order.
+
+\subsection{What we expected}
+Web text alone gives little practice with short programs. We expected replacing some of it with math and code to help both domains. Our argument for hard-first was less obvious. If the last examples influence greedy answers most, ending on short solutions might help a model produce a usable answer. Easy-first could instead help it build up to longer solutions. We tested both orders. Finally, we expected more function definitions in SFT to help MBPP in particular, since it requires a named function with arguments.
+
+\section{Experiments and results}
+\subsection{Screening mixtures and testing curriculum}
+We first checked our baseline against the course reference. With the same nominal schedule the reference scored 8.87\%, versus our 5.68\%. Mathematical Python alone accounts for 1.88 of the 3.19 missing points (26.0 vs.\ 18.5\%). We cannot separate run variability from differences in the prepared data with one baseline run. We use our own run for comparisons.
+
+For the first sweep we reduced depth to six layers (d6) and pretraining to 500 updates, keeping 85 SFT updates. With weights in web/math/code order, we got 2.26\% for 100/0/0, 2.82\% for 34/33/33, 2.81\% for 15/65/20 and 2.61\% for 15/20/65. One arithmetic answer moves the score by 0.125 pp. The top two were only 0.01 pp apart, so we kept the balanced mixture to cover both domains.
+
+We then varied the order of SFT examples. Hard-first beat random ordering for all three paired curriculum seeds (Fig.~\ref{fig:curriculum}). The mean scores were $5.45\pm0.68$\% and $3.18\pm0.72$\% respectively (sample SD). Sampling by learning progress scored $3.14\pm0.11$\%. Easy-first scored 1.59\% in one run.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{curriculum.pdf}
+\caption{Changing the SFT order on one pretrained d6 model. Hard-first improved the score by 3.52, 2.02 and 1.26 percentage points for seeds 42, 43 and 44, respectively.}
+\label{fig:curriculum}
+\end{figure}
+
+On d12, accuracy rose from 10.43\% with random ordering to 14.32\% with coarse hard-first and 17.09\% with the hybrid refinement. The one-pass runs packed into 84 updates for random and 85 for hard-first, a 0.04\% difference in total compute. A near-full-budget comparison also favours the hybrid recipe, 19.29 versus 14.96\%. This comparison changes both ordering and the sort within TinyGSM.
+
+\subsection{Selection quality and SFT--RL interaction}
+We expected function definitions to be useful for both Python tasks. For pretraining we kept CodeParrot files of 100--20,000 characters that parsed as Python and contained a function. This moved SFT accuracy from 17.09 to 17.56\%. With curriculum seed 43, filtered code again led raw code after SFT (21.30 vs.\ 18.48\%) and RL (30.35 vs.\ 26.63\%).
+
+Next we added one repetition of Magicoder examples~\cite{magicoder} whose answers contained a top-level Python function. Both SFT runs started from the same filtered base and used 85 updates. Adding a source changed which examples fit within those updates. This tests a change to the whole mixture. Seed 43 tested the CodeParrot filter only. For the SFT comparison below we have one run per recipe with curriculum seed 42.
+
+We also tried favouring longer math solutions. We replaced four GSM8K passes with two ordinary passes and four over solutions with at least three Python calls. This changed exposure as well as difficulty. Table~\ref{tab:factor} shows the four combinations after 20M math and 20M code RL tokens.
+
+\begin{table}[ht]\centering\small
+\caption{SFT changes on the same filtered base. The last column gives the gain from RL in percentage points.}
+\label{tab:factor}
+\begin{tabular}{lrrr}\toprule
+SFT mixture & SFT (\%) & After RL (\%) & Gain\\\midrule
+Standard & 17.56 & 33.04 & 15.48\\
+Functions & 14.19 & 36.91 & 22.72\\
+Multistep & 13.72 & 25.71 & 11.99\\
+Both & 15.13 & 27.37 & 12.24\\\bottomrule
+\end{tabular}\end{table}
+
+Adding functions helped after RL in both comparisons, by 3.87 pp with ordinary GSM8K and 1.66 pp with multistep sampling. With multistep sampling they already helped at SFT (+1.40 pp). On ordinary GSM8K, the ranking actually reversed (Fig.~\ref{fig:interaction}).
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{interaction.pdf}
+\caption{A lower SFT score can precede a higher post-RL score. Recipes share the AST-filtered pretraining foundation, hybrid curriculum, SFT update count, and RL token allocation. The lines connect successive stages of each recipe.}
+\label{fig:interaction}
+\end{figure}
+
+With ordinary GSM8K the post-RL difference is 3.87 pp, with a paired, subset-stratified bootstrap 95\% interval of [0.52, 7.33] pp (10,000 resamples). This interval measures evaluation uncertainty conditional on these models; it excludes training variance and validation-selection bias.
+
+\subsection{Where did extra compute help?}
+With the earlier hybrid SFT foundation, equal-total-token RL comparisons favour mixed training: math-only (20M/0), code-only (0/20M), and mixed (10M/10M) score 24.51, 21.31, and 26.65\%. Increasing mixed allocation to 20M/20M reaches 28.16\%, while 30M/30M yields 28.12\%. The latter comparisons suggest diminishing returns for this checkpoint.
+
+\begin{table}[t]
+\caption{Selected d12 recipes. Scores are validation percentages; cost is cumulative training FLOPs in $10^{18}$. Rows are a recipe comparison, not a single-factor ablation.}
+\label{tab:recipes}\centering\small
+\begin{tabular}{lrrrr}\toprule
+Recipe & Math & Code & $S$ & Cost\\\midrule
+Recorded baseline & 2.11 & 9.25 & 5.68 & 1.057\\
+Balanced + random SFT & 7.60 & 13.25 & 10.43 & 1.056\\
+Hybrid curriculum & 10.98 & 23.20 & 17.09 & 1.057\\
+AST + hybrid & 10.57 & 24.55 & 17.56 & 1.057\\
+Function SFT & 7.28 & 21.10 & 14.19 & 1.057\\
+Standard SFT + RL & 43.72 & 22.35 & 33.04 & 1.099\\
+Function SFT + RL & \textbf{48.27} & 25.55 & \textbf{36.91} & 1.099\\
+Near-full-budget wider & 41.20 & \textbf{25.85} & 33.52 & 2.936\\\bottomrule
+\end{tabular}
+\end{table}
+
+Our selected model gained 31.23 pp over our baseline for about 4\% more training compute. On the standard filtered branch alone, RL cost $4.2\times10^{16}$ FLOPs and gained 15.48 pp (paired interval [11.91, 19.12]). Would longer RL keep paying off? Starting twice from the function model after 40M RL tokens, we added 100M or 200M tokens, again split equally. Scores fell to 13.58\% and 28.71\%, respectively.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{compute.pdf}
+\caption{Four runs with function SFT and 40M RL tokens. The two runs near $2\times10^{18}$ scored 29.42\% (longer pretraining) and 29.57\% (width 1,024). The dashed line marks the budget.}
+\label{fig:compute}\end{figure}
+
+\section{Discussion}
+\subsection{Why did longer RL hurt?}
+\begin{figure}[ht]\centering
+\includegraphics[width=\columnwidth]{arithmetic.pdf}
+\caption{Arithmetic outcomes on the same 200 questions. Each continuation starts at 40M. The evaluator falls back to the last number in the answer, so omitting a delimiter alone does not explain the grey segments.}
+\label{fig:arith}\end{figure}
+
+The 200M continuation improved three of four subsets. GSM8K rose from 39 to 48 correct, mathematical Python from 100 to 121 and MBPP from one to two. Together they added 4.43 pp. Arithmetic fell from 140 to 39, costing 12.63 pp. The net change was $-8.19$ pp (paired interval $[-11.49,-4.91]$).
+
+We checked whether the model had simply stopped giving a number (Fig.~\ref{fig:arith}). Of the 112 arithmetic answers it lost, 58 had no extractable number and 54 had a wrong number. It also fixed 11. Even recovering all 58 missing answers among those losses would add only 7.25 pp. That would still leave the continuation behind. On GSM8K every answer contained a number in all three runs.
+
+The original 70\% arithmetic accuracy also hid large differences. The model got 66/74 additions right but only 26/43 multiplications and 3/13 compound expressions. These groups are small, especially the last one. We would check them separately before assuming the same stopping rule transfers to harder arithmetic.
+
+\setlength{\floatsep}{7pt}
+\setlength{\textfloatsep}{10pt}
+\subsection{Which capabilities improved?}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{subsets.pdf}
+\caption{Subset accuracies (\%). Function SFT is an alternative SFT recipe from the same pretrained foundation. RL improves mathematical tasks but does not preserve general Python performance. Subset sizes are 200, 147, 200, and 91 from left to right.}
+\label{fig:subsets}
+\end{figure}
+Of the 3.87 pp lead in Fig.~\ref{fig:subsets}, mathematical Python contributed 1.88 pp, arithmetic 1.25 and GSM8K 1.02. MBPP cost 0.27 pp.
+
+The two Python tasks demand different behaviour. Mathematical Python asks for a zero-argument function for one problem. MBPP tests a function on several inputs. Our model passed 100/200 of the former and 1/91 of the latter. Its only MBPP success returned 2 for every input. All three tests expected 2 (Appendix~\ref{app:recipe}).
+
+Could syntax explain the poor MBPP result? Of 90 failures, 88 parsed and defined the expected function (Table~\ref{tab:errors}). Fixing syntax alone could recover at most two more answers.
+
+\begin{table}[t]\centering\small
+\caption{Code outcomes after RL. Failed programs are split by whether Python could parse them. All parsed failures defined the requested top-level function.}\label{tab:errors}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Task and SFT mixture & Passed & Parse error & Other failures\\\midrule
+Math Python, standard & 85 & 1 & 114\\
+Math Python, functions & 100 & 7 & 93\\
+MBPP, standard & 2 & 4 & 85\\
+MBPP, functions & 1 & 2 & 88\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Budget and selection}
+\begin{table}[t]\centering\small
+\caption{Selected-model compute ledger. Shares use $B=3\times10^{18}$. Data selection is reported separately and is outside $B$.}
+\label{tab:compute}
+\begin{tabular}{lrr}\toprule Stage & FLOPs & Share of $B$\\\midrule
+Pretraining & $1.02242\times10^{18}$ & 34.08\%\\
+SFT & $3.44863\times10^{16}$ & 1.15\%\\
+RL (20M math + 20M code) & $4.20611\times10^{16}$ & 1.40\%\\\midrule
+Total & $1.09896\times10^{18}$ & 36.63\%\\
+Declared $C_{\mathrm{data}}$ & 0 & outside $B$\\\bottomrule
+\end{tabular}\end{table}
+The selected run in Table~\ref{tab:recipes} used $1.099\times10^{18}$ FLOPs (Table~\ref{tab:compute}). Our filters used CPU rules. Figure~\ref{fig:compute} compares the larger runs. The width-896 model with 5,400 pretraining updates used 97.9\% of the budget and scored 33.52\%. Width and training length both changed, so this comparison cannot isolate the effect of width.
+
+We estimate another $2.434\times10^{19}$ training FLOPs for recorded exploration after accounting for shared checkpoints (Appendix~\ref{app:recipe}).
+
+\subsection{Were our hard examples really harder?}
+We checked our ordering against the d6 model's loss before SFT. In all three sources the most complex third had \emph{lower} loss per answer token than the simplest third (Table~\ref{tab:probe}). Longer programs can contain many predictable tokens. For instance, the median MBPP solution more than tripled in length. A low loss per token still leaves many opportunities for a single mistake to break a program. Our result supports putting structurally complex examples first. Calling this a progression from difficult to easy overstates what we measured.
+
+\begin{table}[ht]\centering\small
+\caption{Median supervised tokens in the training pool and initial mean loss per token on separate d6 probes. Each third had 50 probes for GSM8K and TinyGSM but only seven for MBPP.}
+\label{tab:probe}
+\begin{tabular}{lrrr rrr}\toprule
+&\multicolumn{3}{c}{Length}&\multicolumn{3}{c}{Probe loss}\\
+Source & Low & Mid & High & Low & Mid & High\\\midrule
+GSM8K & 65 & 96 & 142 & 4.60 & 4.28 & 3.86\\
+TinyGSM & 121 & 162 & 221 & 1.61 & 1.53 & 1.38\\
+MBPP & 46 & 72 & 144 & 3.06 & 0.94 & 1.44\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Why intermediate accuracy can mislead}
+RL gained 7.24 pp more with functions than without. One possible explanation is that a model can occasionally sample a correct answer it never chooses greedily. We would compare how often each starting policy produces both correct and incorrect samples in the same group. Our greedy traces cannot test this.
+
+\subsection{How stable was the choice?}
+At RL updates 800, 900 and 1,000 the function model scored 36.69, 36.66 and 36.15\%, ahead of the standard model at each step (32.83, 31.91 and 33.71\%). The runs sampled different numbers of tokens per update, so we use the equal-token endpoints for our main comparison. Update 800 beat the endpoint on math (49.84 vs.\ 48.27\%) and trailed overall by less than one MBPP answer (0.275 pp).
+
+We chose among many runs on the same validation set. This can inflate the winning score. Our intervals cover variation across questions only. The most useful replication would repeat both SFT mixtures through RL with new seeds. We have no hidden-test score.
+
+\section{Conclusion}
+The balanced and math-heavy mixtures nearly tied on d6. We kept the balanced mix and found that putting complex examples first helped across all three seeds and again on d12.
+
+On the filtered CodeParrot base, adding functions hurt SFT accuracy but gave us a 3.87-point lead after mixed RL. The gain came mainly from solving word problems in Python. General programming remained our weakest task.
+
+We chose the 40M-token RL checkpoint over the wider model. Further RL hurt arithmetic enough to lower the overall score. Using 36.63\% of the budget, we raised validation accuracy from 5.68\% to 36.91\%.
+
+\clearpage
+\begin{thebibliography}{10}
+\bibitem{hoffmann} J. Hoffmann et al., ``Training Compute-Optimal Large Language Models,'' NeurIPS, 2022. \url{https://arxiv.org/abs/2203.15556}.
+\bibitem{bengio} Y. Bengio, J. Louradour, R. Collobert, and J. Weston, ``Curriculum Learning,'' ICML, 2009. \url{https://icml.cc/2009/papers/119.pdf}.
+\bibitem{deepseek} Z. Shao et al., ``DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models,'' 2024. \url{https://arxiv.org/abs/2402.03300}.
+\bibitem{brown} T. B. Brown et al., ``Language Models are Few-Shot Learners,'' NeurIPS, 2020. \url{https://arxiv.org/abs/2005.14165}.
+\bibitem{cobbe} K. Cobbe et al., ``Training Verifiers to Solve Math Word Problems,'' 2021. \url{https://arxiv.org/abs/2110.14168}.
+\bibitem{mawps} R. Koncel-Kedziorski et al., ``MAWPS: A Math Word Problem Repository,'' NAACL, 2016. \url{https://aclanthology.org/N16-1136/}.
+\bibitem{austin} J. Austin et al., ``Program Synthesis with Large Language Models,'' 2021. \url{https://arxiv.org/abs/2108.07732}.
+\bibitem{nanochat} A. Karpathy, ``nanochat,'' 2025. \url{https://github.com/karpathy/nanochat}.
+\bibitem{course} CS-433 course staff, ``Build Your Own Language Models under a Compute Budget,'' EPFL Project 2 default-option handout and starter code, November 2026.
+\bibitem{magicoder} Y. Wei et al., ``Magicoder: Empowering Code Generation with OSS-Instruct,'' ICML, 2024. \url{https://arxiv.org/abs/2312.02120}.
+\bibitem{fineweb} G. Penedo et al., ``The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale,'' 2024. \url{https://arxiv.org/abs/2406.17557}.
+\bibitem{tinygsm} B. Liu et al., ``TinyGSM: achieving $>80\%$ on GSM8k with small language models,'' 2023. \url{https://arxiv.org/abs/2312.09241}.
+\end{thebibliography}
+\newpage
+
+
+\section*{Ethical risks}
+A student could copy a short Python solution after seeing that it passed the tests. We found a concrete example of why that is risky. Our one successful MBPP program returned 2 in both branches. Every test expected 2, so the student would see three passing tests and no indication that the inputs were irrelevant. Someone maintaining code based on this answer would inherit the problem.
+
+We assessed this risk by checking the failed programs for syntax errors and reading the passing answer alongside its tests. In 88 of the 90 failed MBPP cases, Python could parse the program and we found the requested function. A quick check of the function signature would therefore miss most errors. We also saw 108 wrong answers on 147 GSM8K problems. Errors were common on both tasks. We did not measure how often a student would rely on one.
+
+For a practice exercise the likely harm is confusion or a learned mistake. A developer reusing an unchecked function in software that handles other people's data could cause more serious harm. We therefore report general programming separately from mathematical Python and include the misleading success in the appendix. We kept the official tests unchanged so our scores remain comparable. Before reusing such a solution we would require independent tests with different expected outputs and a review of the implementation. Running a program in the evaluation sandbox only limits what it can do during that test.
+
+\input{appendix.tex}
+\end{document}

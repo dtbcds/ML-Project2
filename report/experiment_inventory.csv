@@ -1,0 +1,81 @@
+run_id,hypothesis,score_percent,budget_percent
+baseline,official baseline,5.680272108843537,35.2301263796306
+curriculum_adaptive,H3: learning-progress sampling improves accuracy,3.1947933019361594,1.7096387132915711
+curriculum_adaptive_seed43,H3: repeat curriculum comparison across SFT seeds,3.010204081632653,1.7096387132915711
+curriculum_adaptive_seed44,H3: repeat curriculum comparison across SFT seeds,3.2049973835688124,1.7096387132915711
+curriculum_easy,H3: curriculum ordering improves accuracy on the same example pool,1.5901360544217689,1.7125661768417282
+curriculum_hard,H3: curriculum ordering improves accuracy on the same example pool,6.200680272108844,1.7125661768417282
+curriculum_hard_seed43,H3: repeat curriculum comparison across SFT seeds,4.875065410779697,1.7125661768417282
+curriculum_hard_seed44,H3: repeat curriculum comparison across SFT seeds,5.260269492412349,1.7125661768417282
+curriculum_hard_tail_seed42,H3: a mixed final fifth reduces hard-first forgetting,2.600340136054422,1.7125661768417282
+curriculum_hard_tail_seed43,H3: a mixed final fifth reduces hard-first forgetting,2.7747906855049713,1.7125661768417282
+curriculum_hard_tail_seed44,H3: a mixed final fifth reduces hard-first forgetting,2.3750654107796967,1.7125661768417282
+curriculum_loss_seed42,H3: loss-based bucket sampling versus learning progress,4.225340136054421,1.7125661768417282
+curriculum_loss_seed43,H3: loss-based bucket sampling versus learning progress,2.6599293563579276,1.7125661768417282
+curriculum_loss_seed44,H3: loss-based bucket sampling versus learning progress,3.225340136054422,1.7125661768417282
+curriculum_random,H3: curriculum ordering improves accuracy on the same example pool,2.6802721088435373,1.7096387132915711
+curriculum_random_seed43,H3: repeat curriculum comparison across SFT seeds,2.850340136054422,1.7096387132915711
+curriculum_random_seed44,H3: repeat curriculum comparison across SFT seeds,4.000065410779696,1.7096387132915711
+d12_c1_ast_fineweb_edu_hard_fine_tinygsm,Data or attention changes improve accuracy at matched FLOPs,14.115122972265828,35.2301263796306
+d12_c1_ast_head64_hard_fine_tinygsm,Data or attention changes improve accuracy at matched FLOPs,17.43491627420199,35.23024438217933
+d12_c1_ast_webquality_hard_fine_tinygsm,Filtering catalog pretraining data improves accuracy at matched FLOPs,18.254709576138147,35.2301263796306
+d12_c1_codeparrot_ast8_hard_fine_tinygsm,Filtering CodeParrot for valid Python functions improves code accuracy,15.67032967032967,35.2301263796306
+d12_c1_codeparrot_ast_hard_fine_tinygsm,Filtering CodeParrot for valid Python functions improves code accuracy,17.559916274201985,35.2301263796306
+d12_c1_decay20_hard_fine_tinygsm,Shorter pretraining LR decay improves accuracy at matched FLOPs,16.430468341182628,35.2301263796306
+d12_c1_hard,H3: hard-first curriculum transfers to d12 at matched pretraining compute,14.320054945054943,35.2301263796306
+d12_c1_hard_fine,H3: fine-grained hard-first ordering improves accuracy,15.125261643118787,35.2301263796306
+d12_c1_hard_fine_tinygsm,H3: fine-grained hard-first ordering improves accuracy,17.090397697540556,35.2301263796306
+d12_c1_hard_fine_tinygsm_magicoder,Catalog Python solutions improve code accuracy at fixed SFT steps,8.033621140763998,35.2301263796306
+d12_c1_hard_fine_tinygsm_no_smoltalk,Removing general chat improves math and code accuracy at fixed SFT steps,11.70951072736787,34.36458776608113
+d12_c1_hard_fine_tinygsm_polish10,Short GSM8K and MBPP format polish improves greedy accuracy,15.51040031397174,35.3653667879977
+d12_c1_hard_gsm8k8,H3: source exposure improves hard-first d12 accuracy,12.965332286760859,35.2301263796306
+d12_c1_hard_mbpp16,H3: source exposure improves hard-first d12 accuracy,14.309916274201989,35.2301263796306
+d12_c1_metamathqa10k,SFT source composition changes math and code accuracy at fixed steps,15.410125588697019,35.2301263796306
+d12_c1_no_smoltalk_repeated,SFT source composition changes math and code accuracy at fixed steps,11.50019623233909,34.64859262365205
+d12_c1_random,H3: hard-first curriculum transfers to d12 at matched pretraining compute,10.426020408163266,35.216602338793884
+d12_c1_tinygsm_repeated,Distinct TinyGSM examples help more than repeated examples,12.190607012035583,35.2301263796306
+d12_c1_tinygsm_unique,Distinct TinyGSM examples help more than repeated examples,13.610675039246466,35.2301263796306
+d12_c1_transfer_mixed,H4: Python mathematical solutions transfer to other tasks,14.520604395604398,35.2301263796306
+d12_c1_transfer_nl,H4: Python mathematical solutions transfer to other tasks,14.709641548927262,35.2301263796306
+d12_c1_transfer_python,H4: Python mathematical solutions transfer to other tasks,10.03937728937729,35.2301263796306
+d12_c2_hard_fine_tinygsm,H3: fine-grained hard-first ordering improves accuracy,15.990057561486134,35.2301263796306
+d12_final_c1_hard_fine_tinygsm,H3: hybrid hard-first curriculum improves full-budget d12 accuracy,19.285321821036106,98.52263749543526
+d12_final_c1_random,H3: hybrid hard-first curriculum improves full-budget d12 accuracy,14.959510727367872,98.50911345459855
+d14_c1_ast_hard_fine_tinygsm,More depth at similar FLOPs improves math and code accuracy,17.365188383045528,35.149919457116155
+d16_thin_c1_hard_fine_tinygsm,More depth at similar FLOPs improves math and code accuracy,16.87964416535845,35.07674860958515
+postrl_code_functions,Short post-RL code SFT restores MBPP without erasing RL math gains,36.362310308738884,36.63807880694693
+postrl_code_mbpp,Short post-RL code SFT restores MBPP without erasing RL math gains,35.98731030873888,36.63807880694693
+proxy_c0,H1: domain-specific pretraining improves accuracy at equal compute,2.260204081632653,1.7125661768417282
+proxy_c1,H1: domain-specific pretraining improves accuracy at equal compute,2.8154761904761907,1.7125661768417282
+proxy_c2,H1: domain-specific pretraining improves accuracy at equal compute,2.8052721088435377,1.7125661768417282
+proxy_c3,H1: domain-specific pretraining improves accuracy at equal compute,2.6148613291470433,1.7125661768417282
+rl_ast_combined_mixed40,Task-focused catalog SFT selection improves code or multistep math after matched RL,27.370813710099423,36.65679407435655
+rl_ast_cont2200_functions_mixed40,Longer balanced AST pretraining improves the matched SFT and RL result,29.42189952904239,66.36758327121927
+rl_ast_fineweb_edu_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,23.36662742019885,36.60638732384224
+rl_ast_functions_mixed40,Task-focused catalog SFT selection improves code or multistep math after matched RL,36.907378335949765,36.63216203908087
+rl_ast_functions_sft40,Earlier function SFT checkpoint improves fixed RL outcome,18.71526687598116,36.05859013485402
+rl_ast_functions_sft60,Earlier function SFT checkpoint improves fixed RL outcome,22.485609628466776,36.30536415050239
+rl_ast_functions_sft80,Earlier function SFT checkpoint improves fixed RL outcome,28.37676609105181,36.56275432602582
+rl_ast_head64_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,26.866627420198846,36.61002023814894
+rl_ast_math10_code30,Fixed RL improves lower-budget hybrid SFT accuracy,30.387035583464154,36.59843453620132
+rl_ast_math30_code10,Fixed RL improves lower-budget hybrid SFT accuracy,27.866627420198846,36.625778393047945
+rl_ast_math39_code1,Fixed RL improves lower-budget hybrid SFT accuracy,28.93648613291471,36.64177876581357
+rl_ast_math40,Fixed RL improves lower-budget hybrid SFT accuracy,27.49607535321821,36.683059386404146
+rl_ast_multistep_mixed40,Task-focused catalog SFT selection improves code or multistep math after matched RL,25.71101517530089,36.65040047830031
+rl_ast_stage2_functions_mixed40,A focused final SFT stage improves short math or general Python after fixed RL,28.501766091051806,36.63632991046192
+rl_ast_stage2_short_math_mixed40,A focused final SFT stage improves short math or general Python after fixed RL,32.77642595499738,36.64643975931208
+rl_ast_stage2_short_mixed_mixed40,A focused final SFT stage improves short math or general Python after fixed RL,28.411630036630036,36.64207871559829
+rl_ast_webquality_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,29.501766091051806,36.624516150413264
+rl_c1_ast_seed43_mixed40,CodeParrot filtering improves RL accuracy across SFT seeds,30.35217163788592,36.625259706268444
+rl_c1_raw_seed43_mixed40,CodeParrot filtering improves RL accuracy across SFT seeds,26.6268315018315,36.62707717267507
+rl_code50_ast_functions_mixed40,Matched math or code pretraining mix improves the function-SFT RL lineage,25.216967556253266,36.6346792896117
+rl_codeparrot_ast_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,33.036695447409734,36.631664341944465
+rl_d12_w1024_ast_functions_mixed40,Wider d12 improves math and code at about 2e18 lineage FLOPs,29.57162480376766,65.71983562093469
+rl_d14_ast_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,22.8768315018315,37.214868766375346
+rl_d16_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,25.06135531135531,36.827177440737444
+rl_math50_ast_functions_mixed40,Matched math or code pretraining mix improves the function-SFT RL lineage,30.09196755625327,36.67716239551566
+rl_pilot_code,Fixed RL improves lower-budget hybrid SFT accuracy,21.311355311355314,35.92512522918649
+rl_pilot_math,Fixed RL improves lower-budget hybrid SFT accuracy,24.510596546310833,35.94433219304165
+rl_pilot_mixed,Fixed RL improves lower-budget hybrid SFT accuracy,26.651556776556774,35.94404433985861
+rl_pilot_mixed40,Fixed RL improves lower-budget hybrid SFT accuracy,28.16169544740973,36.6279659363709
+rl_pilot_mixed60,Fixed RL improves lower-budget hybrid SFT accuracy,28.116627420198846,37.33392480489901

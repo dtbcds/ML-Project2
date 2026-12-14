@@ -1,0 +1,388 @@
+{
+  "function_vs_standard_rl": {
+    "difference_pp": 3.8706828885400313,
+    "ci95_pp": [
+      0.5159602302459446,
+      7.325680272108844
+    ],
+    "transitions": {
+      "math/arithmetic": {
+        "n": 200,
+        "fixed": 46,
+        "broken": 36
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "fixed": 13,
+        "broken": 7
+      },
+      "code/python_math": {
+        "n": 200,
+        "fixed": 42,
+        "broken": 27
+      },
+      "code/mbpp_easy": {
+        "n": 91,
+        "fixed": 0,
+        "broken": 1
+      }
+    }
+  },
+  "rl_vs_standard_sft": {
+    "difference_pp": 15.476779173207749,
+    "ci95_pp": [
+      11.911165620094192,
+      19.120848050758763
+    ],
+    "transitions": {
+      "math/arithmetic": {
+        "n": 200,
+        "fixed": 121,
+        "broken": 2
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "fixed": 21,
+        "broken": 11
+      },
+      "code/python_math": {
+        "n": 200,
+        "fixed": 37,
+        "broken": 37
+      },
+      "code/mbpp_easy": {
+        "n": 91,
+        "fixed": 2,
+        "broken": 6
+      }
+    }
+  },
+  "extra100": {
+    "difference_pp": -23.32561486132915,
+    "ci95_pp": [
+      -26.571534863945576,
+      -20.07971775248561
+    ],
+    "transitions": {
+      "math/arithmetic": {
+        "n": 200,
+        "fixed": 2,
+        "broken": 133
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "fixed": 14,
+        "broken": 19
+      },
+      "code/python_math": {
+        "n": 200,
+        "fixed": 10,
+        "broken": 61
+      },
+      "code/mbpp_easy": {
+        "n": 91,
+        "fixed": 1,
+        "broken": 0
+      }
+    }
+  },
+  "extra200": {
+    "difference_pp": -8.194662480376763,
+    "ci95_pp": [
+      -11.489795918367346,
+      -4.909798534798536
+    ],
+    "transitions": {
+      "math/arithmetic": {
+        "n": 200,
+        "fixed": 11,
+        "broken": 112
+      },
+      "math/gsm8k_easy": {
+        "n": 147,
+        "fixed": 20,
+        "broken": 11
+      },
+      "code/python_math": {
+        "n": 200,
+        "fixed": 36,
+        "broken": 15
+      },
+      "code/mbpp_easy": {
+        "n": 91,
+        "fixed": 1,
+        "broken": 0
+      }
+    }
+  },
+  "math_diagnostics": {
+    "mixed40": {
+      "arithmetic": {
+        "n": 200,
+        "correct": 140,
+        "missing": 0,
+        "wrong_number": 60,
+        "lost_missing": 0
+      },
+      "arithmetic/1dc": {
+        "n": 13,
+        "correct": 3,
+        "missing": 0,
+        "wrong_number": 10,
+        "lost_missing": 0
+      },
+      "arithmetic/2da": {
+        "n": 39,
+        "correct": 37,
+        "missing": 0,
+        "wrong_number": 2,
+        "lost_missing": 0
+      },
+      "arithmetic/2dm": {
+        "n": 43,
+        "correct": 26,
+        "missing": 0,
+        "wrong_number": 17,
+        "lost_missing": 0
+      },
+      "arithmetic/2ds": {
+        "n": 37,
+        "correct": 19,
+        "missing": 0,
+        "wrong_number": 18,
+        "lost_missing": 0
+      },
+      "arithmetic/3da": {
+        "n": 35,
+        "correct": 29,
+        "missing": 0,
+        "wrong_number": 6,
+        "lost_missing": 0
+      },
+      "arithmetic/3ds": {
+        "n": 33,
+        "correct": 26,
+        "missing": 0,
+        "wrong_number": 7,
+        "lost_missing": 0
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "correct": 39,
+        "missing": 0,
+        "wrong_number": 108,
+        "lost_missing": 0
+      }
+    },
+    "extend_100m": {
+      "arithmetic": {
+        "n": 200,
+        "correct": 9,
+        "missing": 98,
+        "wrong_number": 93,
+        "lost_missing": 67
+      },
+      "arithmetic/1dc": {
+        "n": 13,
+        "correct": 0,
+        "missing": 6,
+        "wrong_number": 7,
+        "lost_missing": 1
+      },
+      "arithmetic/2da": {
+        "n": 39,
+        "correct": 4,
+        "missing": 22,
+        "wrong_number": 13,
+        "lost_missing": 21
+      },
+      "arithmetic/2dm": {
+        "n": 43,
+        "correct": 1,
+        "missing": 23,
+        "wrong_number": 19,
+        "lost_missing": 10
+      },
+      "arithmetic/2ds": {
+        "n": 37,
+        "correct": 0,
+        "missing": 14,
+        "wrong_number": 23,
+        "lost_missing": 7
+      },
+      "arithmetic/3da": {
+        "n": 35,
+        "correct": 3,
+        "missing": 23,
+        "wrong_number": 9,
+        "lost_missing": 21
+      },
+      "arithmetic/3ds": {
+        "n": 33,
+        "correct": 1,
+        "missing": 10,
+        "wrong_number": 22,
+        "lost_missing": 7
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "correct": 34,
+        "missing": 0,
+        "wrong_number": 113,
+        "lost_missing": 0
+      }
+    },
+    "extend_200m": {
+      "arithmetic": {
+        "n": 200,
+        "correct": 39,
+        "missing": 86,
+        "wrong_number": 75,
+        "lost_missing": 58
+      },
+      "arithmetic/1dc": {
+        "n": 13,
+        "correct": 0,
+        "missing": 13,
+        "wrong_number": 0,
+        "lost_missing": 3
+      },
+      "arithmetic/2da": {
+        "n": 39,
+        "correct": 10,
+        "missing": 20,
+        "wrong_number": 9,
+        "lost_missing": 20
+      },
+      "arithmetic/2dm": {
+        "n": 43,
+        "correct": 14,
+        "missing": 13,
+        "wrong_number": 16,
+        "lost_missing": 6
+      },
+      "arithmetic/2ds": {
+        "n": 37,
+        "correct": 1,
+        "missing": 23,
+        "wrong_number": 13,
+        "lost_missing": 13
+      },
+      "arithmetic/3da": {
+        "n": 35,
+        "correct": 11,
+        "missing": 7,
+        "wrong_number": 17,
+        "lost_missing": 6
+      },
+      "arithmetic/3ds": {
+        "n": 33,
+        "correct": 3,
+        "missing": 10,
+        "wrong_number": 20,
+        "lost_missing": 10
+      },
+      "gsm8k_easy": {
+        "n": 147,
+        "correct": 48,
+        "missing": 0,
+        "wrong_number": 99,
+        "lost_missing": 0
+      }
+    }
+  },
+  "curriculum_probes": {
+    "gsm8k": [
+      {
+        "eligible": 2317,
+        "probes": 50,
+        "median_length": 65.0,
+        "initial_loss": 4.596061286330223
+      },
+      {
+        "eligible": 2317,
+        "probes": 50,
+        "median_length": 96.0,
+        "initial_loss": 4.284631710533702
+      },
+      {
+        "eligible": 2316,
+        "probes": 50,
+        "median_length": 142.0,
+        "initial_loss": 3.8645524808855765
+      }
+    ],
+    "tinygsm": [
+      {
+        "eligible": 6950,
+        "probes": 50,
+        "median_length": 121.0,
+        "initial_loss": 1.6128069531476934
+      },
+      {
+        "eligible": 6950,
+        "probes": 50,
+        "median_length": 162.0,
+        "initial_loss": 1.5260706331356462
+      },
+      {
+        "eligible": 6950,
+        "probes": 50,
+        "median_length": 221.0,
+        "initial_loss": 1.3803009698240776
+      }
+    ],
+    "mbpp": [
+      {
+        "eligible": 142,
+        "probes": 7,
+        "median_length": 46.0,
+        "initial_loss": 3.05654239654541
+      },
+      {
+        "eligible": 142,
+        "probes": 7,
+        "median_length": 72.0,
+        "initial_loss": 0.9423109889030457
+      },
+      {
+        "eligible": 141,
+        "probes": 7,
+        "median_length": 144.0,
+        "initial_loss": 1.4366353750228882
+      }
+    ]
+  },
+  "checkpoints_pct": {
+    "800": [
+      32.831763474620615,
+      36.692242281527996
+    ],
+    "900": [
+      31.911695447409734,
+      36.657378335949765
+    ],
+    "1000": [
+      33.706763474620615,
+      36.14717425431711
+    ]
+  },
+  "mixtures_pct": {
+    "functions": [
+      14.189233385661955,
+      36.907378335949765
+    ],
+    "multistep": [
+      13.724031920460492,
+      25.71101517530089
+    ],
+    "combined": [
+      15.128139717425432,
+      27.370813710099423
+    ],
+    "standard": [
+      17.559916274201985,
+      33.036695447409734
+    ]
+  }
+}

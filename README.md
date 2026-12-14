@@ -1,5 +1,20 @@
 # CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
 
+## Our submission
+
+[Report](report/main.pdf) | [CPU analysis and model reproduction](report/README.md) | [Selected model runner](runs/experiment.sh)
+
+From the repository root on Linux with a GPU, uv and a fresh cache, run the following command to train, evaluate and package the selected model in `submission/`.
+
+```bash
+NPROC=1 bash runs/experiment.sh
+```
+
+For the paper alone, run `uv run report/reproduce.py` with Tectonic installed. This reads the saved validation outputs on CPU. The recorded score was 36.91%.
+
+## Course starter instructions
+
+
 You get a fixed compute budget, counted in FLOPs, and an empty model. With that budget you train a small
 language model **from scratch**, to score as high as possible on a **hidden** suite of grade-school math and basic
 Python programming problems. Every model is evaluated the same way: one greedy answer per problem.

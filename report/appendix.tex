@@ -1,0 +1,44 @@
+\clearpage\onecolumn
+\appendices
+\section{Reproducing the selected model}\label{app:recipe}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+From the repository root on Linux with a GPU and \texttt{uv}, run \texttt{NPROC=1 bash runs/experiment.sh} with a fresh cache. The script trains from scratch and writes \texttt{submission/}. Our validation run scored 36.91\% on 638 problems.
+
+\subsection{Training recipe}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{.17\textwidth}p{.80\textwidth}@{}}\toprule
+Step & Settings in execution order\\\midrule
+1. Prepare data & Use four FineWeb~\cite{fineweb}, five \href{https://huggingface.co/datasets/HuggingFaceTB/finemath}{FineMath} and four \href{https://huggingface.co/datasets/codeparrot/codeparrot-clean}{CodeParrot} shards. For CodeParrot, keep parseable files of 100--20,000 characters containing a function. Keep Magicoder answers with a top-level function. Apply the course deduplication, overlap checks and splits. Cap TinyGSM~\cite{tinygsm} and \href{https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk}{SmolTalk} at 21,000 and 46,000 training examples. Prepare the fixed RL problems separately.\\
+2. Tokenize & Train the course 32K BPE tokenizer on FineWeb. Score GSM8K, MBPP and TinyGSM using Eq.~(3). Reserve 50 probes per third for GSM8K and TinyGSM and seven for MBPP (seed 42).\\
+3. Pretrain & Mix FineWeb, FineMath and filtered CodeParrot in proportions 34/33/33. Train 12 layers of width 768 with six full-attention heads for 2,520 updates. Use 512 sequences of length 1,024 per update, 32 per device, also for SFT.\\
+Optimizer & Use base rates 0.3 for embeddings, 0.008 for the output head, 0.02 for matrices and 0.5 for scalars. Set weight decay to 0.28, warm up for 40 steps and decay to 5\% over the last 65\% of updates.\\
+4. Fine-tune & Repeat GSM8K four times and MBPP eight times. Include TinyGSM, SmolTalk and filtered Magicoder once each. Use hard-first thirds with seed 42 and sort within TinyGSM thirds by decreasing score. Stop at 85 updates. Start at 80\% of base rates, disable weight decay and decay rates to zero over the second half.\\
+5. Run RL & Allocate 20M tokens each to math and code, prompts included. Use the fixed course update with 16 problems per step, 16 samples each and at most 256 new tokens per sample.\\
+6. Evaluate & Decode greedily on the validation split and average the four subset accuracies equally.\\
+7. Package & Save the final RL checkpoint, tokenizer, manifests, data card and runner.\\\bottomrule
+\end{tabular}
+
+The overlap check flagged 2 of 523,400 FineMath documents and 5 of 474 MBPP examples. It can miss paraphrases. Filtered CodeParrot and Magicoder audit counts were unavailable.
+
+\subsection{What changed after RL?}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Comparison (gained / lost) & Arithmetic & GSM8K & Python math & MBPP\\\midrule
+Standard SFT $\to$ standard RL & 121 / 2 & 21 / 11 & 37 / 37 & 2 / 6\\
+Standard RL $\to$ function RL & 46 / 36 & 13 / 7 & 42 / 27 & 0 / 1\\
+Function RL $\to$ extra 100M & 2 / 133 & 14 / 19 & 10 / 61 & 1 / 0\\
+Function RL $\to$ extra 200M & 11 / 112 & 20 / 11 & 36 / 15 & 1 / 0\\\bottomrule
+\end{tabular*}
+
+For \run{mbpp_easy/339}, all three tests expected 2. Both branches returned 2 regardless of input.
+
+We paired answers by ID, resampled within subsets 10,000 times (seed 433) and took the central 95\% of the equally weighted differences.
+
+\subsection{Compute checks}
+We used 146.70 GPU-hours on NVIDIA L40S GPUs over the course of the project.
+
+Across 21 pretraining, 69 SFT and 37 RL stages we estimated $25.434\times10^{18}$ FLOPs, counting shared parents once. Excluding the chosen branch leaves $24.335\times10^{18}$ for exploration. Unlogged restarts could raise this estimate.
+
+Training and decode matched the CPU counter. The course prefill estimate differed by $-2.05\%$ at 256 tokens and $-7.31\%$ at 1,024, beyond the 5\% tolerance at full length. The estimator counts causal pairs while the CPU kernel counts a full matrix.
+
+\par\smallskip\textbf{AI assistance.} We used OpenAI Codex to analyse saved outputs, draft the runner, plot figures and revise the paper.
