@@ -3,7 +3,10 @@
 \section{Reproducing the selected model}\label{app:recipe}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{2pt}
-From the repository root on Linux with a GPU and \texttt{uv}, run \texttt{NPROC=1 bash runs/experiment.sh} with a fresh cache. The script trains from scratch and writes \texttt{submission/}. Our validation run scored 36.91\% on 638 problems.
+\href{https://drive.google.com/file/d/13GoUFPEn5wq7coUzHKE-k1emkX9WXNO3/view?usp=sharing}{\underline{Download the model and tokenizer (Google Drive, 656 MB)}}. Extract the archive in the repository root.\\
+Run \verb|python -m scripts.evaluate --submission submission/| to reproduce our score of 36.91\%.
+
+To train from scratch, run \texttt{NPROC=1 bash runs/experiment.sh} in a clean checkout on Linux with a GPU, \texttt{uv} and a fresh cache.
 
 \subsection{Training recipe}
 \renewcommand{\arraystretch}{1.08}
@@ -19,7 +22,7 @@ Optimizer & Use base rates 0.3 for embeddings, 0.008 for the output head, 0.02 f
 7. Package & Save the final RL checkpoint, tokenizer, manifests, data card and runner.\\\bottomrule
 \end{tabular}
 
-The overlap check flagged 2 of 523,400 FineMath documents and 5 of 474 MBPP examples. It can miss paraphrases. Filtered CodeParrot and Magicoder audit counts were unavailable.
+Our filters removed 64,241 of 194,750 CodeParrot files and 32,772 of 38,284 Magicoder examples. After deduplication and splitting, 127,537 and 5,237 remained for training, respectively. The overlap check flagged none in either source, 2 of 523,400 FineMath documents and 5 of 474 MBPP examples for SFT. It can miss paraphrases.
 
 \subsection{What changed after RL?}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
@@ -39,6 +42,6 @@ We used 146.70 GPU-hours on NVIDIA L40S GPUs over the course of the project.
 
 Across 21 pretraining, 69 SFT and 37 RL stages we estimated $25.434\times10^{18}$ FLOPs, counting shared parents once. Excluding the chosen branch leaves $24.335\times10^{18}$ for exploration. Unlogged restarts could raise this estimate.
 
-Training and decode matched the CPU counter. The course prefill estimate differed by $-2.05\%$ at 256 tokens and $-7.31\%$ at 1,024, beyond the 5\% tolerance at full length. The estimator counts causal pairs while the CPU kernel counts a full matrix.
+After training, we counted dense prefill operations to match the CPU checker (0.00\% error at 256 and 1,024 tokens). This adds at most $3.13\times10^{14}$ FLOPs to the original ledger in Table~\ref{tab:compute}, keeping usage below 36.65\%.
 
 \par\smallskip\textbf{AI assistance.} We used OpenAI Codex to analyse saved outputs, draft the runner, plot figures and revise the paper.

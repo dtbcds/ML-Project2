@@ -1,16 +1,23 @@
-# CS-433 Project 2, Option A: Compute-Limited LLM Training for Math & Code
+# Choosing a Starting Point for Reinforcement Learning under a Compute Budget
 
-## Our submission
+EPFL CS-433 · Project 2, Option A · Dany Moukaddam, Alexandre Hatem and Antoine Bastide
 
-[Report](report/main.pdf) | [CPU analysis and model reproduction](report/README.md) | [Selected model runner](runs/experiment.sh)
+[Report](report/main.pdf) · [Download the model (656 MB)](https://drive.google.com/file/d/13GoUFPEn5wq7coUzHKE-k1emkX9WXNO3/view?usp=sharing) · [Reproduction instructions](report/README.md)
 
-From the repository root on Linux with a GPU, uv and a fresh cache, run the following command to train, evaluate and package the selected model in `submission/`.
+We trained a 12-layer language model from scratch for math and Python. Adding Python functions to supervised fine-tuning initially lowered our score. After 40 million reinforcement learning tokens, the same model led by 3.87 percentage points. It scored **36.91%** on the 638 validation problems and used **36.63%** of the training budget.
+
+## Evaluate the model
+
+Save `DAH_submission.tar.gz` in the repository root. Use a clean checkout so extraction won't overwrite an existing `submission/` directory. Run these commands on Linux with a GPU and `uv`.
 
 ```bash
-NPROC=1 bash runs/experiment.sh
+uv sync --frozen --extra gpu
+source .venv/bin/activate
+tar -xzf DAH_submission.tar.gz
+python -m scripts.evaluate --submission submission/
 ```
 
-For the paper alone, run `uv run report/reproduce.py` with Tectonic installed. This reads the saved validation outputs on CPU. The recorded score was 36.91%.
+The archive contains checkpoint 1012, the tokenizer, the data card, the source manifests and the training script. To train from scratch in a clean checkout, run `NPROC=1 bash runs/experiment.sh`. To rebuild the paper from saved results, run `uv run report/reproduce.py` with Tectonic installed.
 
 ## Course starter instructions
 

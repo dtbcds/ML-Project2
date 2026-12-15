@@ -12,13 +12,13 @@
 \IEEEauthorblockA{EPFL \quad CS-433 Machine Learning \quad Project 2 -- Build Your Own LLM}}
 \maketitle
 \begin{abstract}
-We trained a small language model from scratch for arithmetic, word problems and Python programming. Ranking models after supervised fine-tuning (SFT) would have led us to discard our best checkpoint. Adding Python functions lowered validation accuracy by 3.37 percentage points at that stage. After the same reinforcement learning (RL) token budget, the ordering reversed. The function mixture led by 3.87 points and reached 36.91\% using 36.63\% of the allowed training FLOPs. It solved half the mathematical Python problems, yet its only passing general Python solution returned a constant. We use paired answers to examine what changed and why we stopped training early.
+We trained a small language model from scratch for math and Python. We wanted to know whether a higher score after supervised fine-tuning (SFT) predicts better performance after reinforcement learning (RL). We found that the ranking could reverse. Adding Python function examples to SFT lowered the validation score by 3.37 percentage points. After 40 million RL tokens per model, the version trained with those examples led by 3.87 points. It scored 36.91\% overall using 36.63\% of the training budget. It solved half the math problems that required Python, but only one of 91 general programming tasks.
 \end{abstract}
 
 \section{Introduction}
-Our run of the course baseline~\cite{course} scored 5.68\%. It solved three of 200 arithmetic problems and none of the 91 general Python tasks. The baseline used only 35.23\% of our training allowance, so we could train longer, change the examples, or spend more on post-training. We began with the data because a small model let us compare several mixtures cheaply.
+Our goal was to train a language model that could solve math problems and write Python functions within a fixed compute budget. Our run of the course baseline~\cite{course} scored 5.68\% and used about a third of that budget. We could afford to train a larger model, but first we wanted to know how much we could gain by changing the examples it saw.
 
-Scaling laws relate model size and training tokens to pretraining loss~\cite{hoffmann}. Our selection criterion was accuracy after post-training. We tested two assumptions along the way. Would the order of examples matter, as suggested by curriculum learning~\cite{bengio}? Would an SFT model that solved more problems also give us a better starting point for the course's group-relative RL procedure~\cite{deepseek}?
+Scaling laws help choose model size and training length for a given pretraining budget~\cite{hoffmann}. Our score, however, depended on which problems the model could solve after RL. We used a six-layer model to compare data mixtures and the order of SFT examples~\cite{bengio}. We then tested the most promising choices on a twelve-layer model and compared several SFT checkpoints under the same RL budget~\cite{deepseek}.
 
 \section{Models and methods}
 \subsection{Task, evaluation, and compute}
